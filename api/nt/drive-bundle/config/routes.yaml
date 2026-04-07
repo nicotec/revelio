@@ -1,0 +1,5 @@
+nt-drive-bundle:
+    resource: "../src/Controller/"
+    prefix: "/ntdr"
+    name_prefix: "ntdr."
+    type: "annotation"

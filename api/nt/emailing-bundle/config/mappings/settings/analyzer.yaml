@@ -1,0 +1,9 @@
+analyzer:
+    reuters:
+        type: custom
+        tokenizer: standard
+        filter: ['lowercase', 'stop', 'kstem']
+                    
+        
+        
+    

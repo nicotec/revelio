@@ -1,0 +1,48 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntMailboxDbDriver: '%nt.mailbox.dbDriver%'
+            $ntMailboxManager: '%nt.mailbox.manager%'
+            $ntMailboxStorage: '%nt.mailbox.storage%'
+            $ntMailboxRelativeUrl: '%nt.mailbox.relativeUrl%'
+
+    Nicotec\MailboxBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Repository,Tests,Util}'
+
+    Nicotec\MailboxBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: [ 'controller.service_arguments' ]
+
+    Nicotec\MailboxBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: [ 'doctrine.repository_service' ]
+
+
+
+    #deprecated -> convertir en Provider ou autre
+    Nicotec\MailboxBundle\EventListener\EmailFilePreRemove:
+        tags:
+            -   name: 'doctrine.orm.entity_listener'
+                event: 'preRemove'
+                entity: 'Nicotec\MailboxBundle\Entity\Email'
+                lazy: true
+
+    Nicotec\MailboxBundle\EventListener\EmailFilePostRemove:
+        tags:
+            -   name: 'doctrine.orm.entity_listener'
+                event: 'postRemove'
+                entity: 'Nicotec\MailboxBundle\Entity\Email'
+                lazy: true
+
+    Nicotec\MailboxBundle\EventListener\EmailAttachmentPostRemove:
+        tags:
+            -   name: 'doctrine.orm.entity_listener'
+                event: 'postRemove'
+                entity: 'Nicotec\MailboxBundle\Entity\EmailAttachment'
+                lazy: true
+                

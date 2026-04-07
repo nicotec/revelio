@@ -1,0 +1,35 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntEventDbDriver: '%ntevent.dbDriver%'
+            $ntEventManager: '%ntevent.manager%'
+            $ntEventStorage: '%ntevent.storage%'
+            $ntEventRelativeUrl: '%ntevent.relativeUrl%'
+            $ntEventDomainFull: '%ntevent.domainFull%'
+            $ntEventEmailDevSend: '%ntevent.emailDevSend%'
+            $ntEventListenerSend: '%ntevent.listenerSend%'
+            $ntEventListenerMailbox: '%ntevent.listenerMailbox%'
+
+    Nicotec\EventBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,EventListener,Elasticsearch,Entity,Repository,Util,Tests}'
+
+    Nicotec\EventBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: [ 'controller.service_arguments' ]
+
+    Nicotec\EventBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: [ 'doctrine.repository_service' ]
+
+    Nicotec\EventBundle\EventListener\UserClubEventListener:
+        tags:
+            - { name: doctrine.orm.entity_listener, lazy: true }
+
+    Nicotec\EventBundle\Serializer\EventNormalizer:
+        decorates: 'api_platform.jsonld.normalizer.item'
+

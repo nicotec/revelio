@@ -1,0 +1,64 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+
+    <h1>Gestion des langues</h1>
+
+    <h2>La variable <b>_locale</b> en GET</h2>
+    <p>
+        Afin d'obtenir dans la réponse d'un service les attributs traduits dans une langue,
+        il faut ajouter la variable <b>_locale</b> en <b>GET</b> à l'url.
+    </p>
+
+    <p>
+        <code>GET /api/club/events?_format=json&page=1&limit=25&_locale=en</code>
+        <br><code>GET /api/club/events/301?_format=json&_locale=en</code>
+    </p>
+
+    <p>
+        Si la langue n'est pas disponible, le service enverra dans les textes un prefix de la langue réellement
+        affichée.
+    </p>
+
+    <p>
+        <code>"<b>(fr)</b> CIRSEE - Centre d’Expertise et de Recherche et Plateformes technologiques - Le Pecq"</code>
+    </p>
+
+    <h2>Traduction automatique sans variable <b>_locale</b></h2>
+    <p>
+        Le service enverra les traductions par defaut si la variable n'existe pas.
+    </p>
+
+    <hr>
+
+    <h1>@deprecated Gestion des langues</h1>
+
+    <p>
+        Utiliser le service <code>{{ url('post_user_langue') }}</code> afin de changer la langue de l'utilisateur.
+        <br>Envoyer la variable <code>language</code> en format
+        <a href="http://php.net/manual/fr/book.intl.php" target="_blank">INTL de php</a>
+    </p>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/l_us.png') }}" class="img-thumbnail">
+    </div>
+
+    <br>
+
+    <p>
+        Lors de sa future visite, l'utilisateur aura sa nouvelle langue enregistrée
+        <code>{{ url('get_user') }}</code>
+    </p>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/language_user.png') }}" class="img-thumbnail">
+    </div>
+
+    <p>
+        Les descriptions et intitulés seront traduits automatiquement.
+    </p>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/description_langue.png') }}" class="img-thumbnail">
+    </div>
+{% endblock %}

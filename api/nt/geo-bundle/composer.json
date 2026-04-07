@@ -1,0 +1,39 @@
+{
+    "name": "nicotec/geo-bundle",
+    "type": "symfony-bundle",
+    "description": "api geolocation international with google",
+    "license": "proprietary",
+    "keywords": [
+        "bundle",
+        "api",
+        "geolocation"
+    ],
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "geocoder-php/google-maps-provider": "^4.6",
+        "php-http/httplug": "^2.2",
+        "php-http/message": "^1.12",
+        "symfony/mailer": "7.*",
+        "symfony/translation": "7.*",
+        "willdurand/geocoder-bundle": "^6.0"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\GeoBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\GeoBundle\\Tests\\": "tests/"
+        }
+    }
+}

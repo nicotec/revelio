@@ -1,0 +1,4 @@
+nicotec_dedupe:
+    mappings:
+        src:
+            NicotecShareholderBundle: []

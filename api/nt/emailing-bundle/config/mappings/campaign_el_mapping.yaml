@@ -1,0 +1,15 @@
+settings:
+    number_of_replicas: 1
+    number_of_shards: 1
+    refresh_interval: 60s
+mappings:
+    dynamic: false
+    properties:
+        id:
+            type: keyword
+        countAddress:
+            type: integer
+        campaignLangs:
+            type: keyword
+            
+        

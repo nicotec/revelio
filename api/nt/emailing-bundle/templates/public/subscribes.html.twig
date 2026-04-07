@@ -1,0 +1,101 @@
+{% extends '@NicotecEmailing/public/layout.html.twig' %}
+
+{% macro recipientData(object, name) %}
+    {% if attribute(object, name) is defined %}
+        <tr>
+            <td>{{ name }}</td>
+            <td><b>{{ attribute(object, name) }}</b></td>
+        </tr>
+    {% endif %}
+{% endmacro %}
+
+{% block main %}
+    <main role="main">
+
+        <section class="jumbotron text-left">
+            <div class="container">
+                {% if recipient == false %}
+                    <div class="alert alert-danger" role="alert">
+                        L'utilisateur n'existe pas
+                    </div>
+                {% else %}
+                    <div>
+                        <h3 class="jumbotron-heading mt-5">
+                            Liste de mes souscriptions
+                            ({{ recipientSubscriptions|length }}/{{ subscriptions|length }}) :
+                        </h3>
+
+                        <p class="lead text-muted">
+                            Vous pouvez vous abonner ou vous désabonner :
+                        </p>
+
+                        <table class="table">
+                            <thead>
+                            <tr>
+                                <th>Abonné</th>
+                                <th>Nom</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for subscription in subscriptions %}
+                                <tr>
+                                    <td>
+                                        {% if recipientSubscriptions[subscription.id] is defined %}
+                                            {% set checked = 1 %}
+                                            <i class="bi bi-check2"></i>
+                                        {% else %}
+                                            {% set checked = 0 %}
+                                            <i class="bi bi-x-lg"></i>
+                                        {% endif %}
+                                        {# <input class="form-check-input align-middle" type="checkbox" {{ checked }} value="1"/> #}
+                                    </td>
+                                    <td>
+                                        <label class="form-check-label" for="defaultCheck1">
+                                            {% for key,subscriptionLang in subscription.subscriptionLangs %}
+                                                {% if app.request.locale == subscriptionLang.language %}
+                                                    {{ subscriptionLang.name }}
+                                                {% endif %}
+                                            {% endfor %}
+                                        </label>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <h3 class="jumbotron-heading mt-5">Mes informations :</h3>
+
+                        <p class="lead text-muted">
+                            Résumé de vos données personnels :
+                        </p>
+
+                        <table class="table">
+                            <tbody>
+                            {{ _self.recipientData(recipient, 'id') }}
+                            {{ _self.recipientData(recipient, 'language') }}
+                            {{ _self.recipientData(recipient, 'firstname') }}
+                            {{ _self.recipientData(recipient, 'lastname') }}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    {# <h1 class="jumbotron-heading">subscribes other</h1> #}
+                    {# <div class="form-check"> #}
+                    {# <p class="lead text-muted"> #}
+                    {# {% for subOther in subsOther %} #}
+                    {# <input class="form-check-input" type="checkbox" value="" id="defaultCheck1"> #}
+                    {# <label class="form-check-label" for="defaultCheck1"> #}
+                    {# {{ subsCurrent.name }} #}
+                    {# </label> #}
+                    {# {% endfor %} #}
+                    {# </p> #}
+                    {# </div> #}
+                {% endif %}
+            </div>
+        </section>
+
+    </main>
+{% endblock %}
+

@@ -1,0 +1,7 @@
+nt_geo:
+    success: 'succès'
+    address_is_not_ok: 'Adresse incorrecte par le service'
+    address_is_not_ok_but: 'Adresse incorrecte mais localisable (imprécis)'
+    address_is_incomplete: 'Adresse incomplète'
+    address_quota_exceeded: 'Trop de demande sur le service de localisation'
+    address_quota_memory: 'Service de localisation désactivé'

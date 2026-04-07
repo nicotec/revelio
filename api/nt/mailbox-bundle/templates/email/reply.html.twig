@@ -1,0 +1,24 @@
+{#<div class="aRs">#}
+{#    <div id=":nx" class="ajR" role="button" tabindex="0" aria-label="Masquer le contenu abrégé" aria-expanded="true"#}
+{#         data-tooltip="Masquer le contenu abrégé">#}
+{#        <div class="ajT"></div>#}
+{#    </div>#}
+{#</div>#}
+
+<br>
+
+<div>
+    {{ 'ntmb.context.male_pronoun'|trans }} {{ submit_date|format_datetime('medium', 'medium', locale) }},
+    {{ form_address }} {{ 'ntmb.context.wrote'|trans }} :
+</div>
+
+<blockquote class="gmail_quote" style="margin:0 0 0 .8ex;border-left:1px #ccc solid;padding-left:1ex;">
+    <div dir="ltr">
+        {{ email_historical|raw }}
+    </div>
+</blockquote>
+
+<style>
+    {% include '@NicotecMailbox/email/rs.css.twig' %}
+</style>
+

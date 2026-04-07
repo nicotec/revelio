@@ -1,0 +1,39 @@
+{
+    "name": "nicotec/crm-bundle",
+    "type": "symfony-bundle",
+    "description": "crm",
+    "license": "proprietary",
+    "keywords": [
+        "crm"
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "beberlei/doctrineextensions": "^v1.3.0",
+        "gedmo/doctrine-extensions": "^3.8.0",
+        "symfony/http-client": "7.*",
+        "symfony/filesystem": "7.*",
+        "symfony/finder": "7.*",
+        "symfony/form": "7.*",
+        "symfony/notifier": "7.*",
+        "symfony/translation": "7.*"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\CrmBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\CrmBundle\\Tests\\": "tests/"
+        }
+    }
+}

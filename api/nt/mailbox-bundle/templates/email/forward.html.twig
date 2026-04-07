@@ -1,0 +1,20 @@
+<div>
+    <hr>
+    <b>{{ 'ntmb.context.from'|trans }}</b> : {{ form_address }}<br>
+    <b>{{ 'ntmb.context.submit_date'|trans }}</b> : {{ submit_date|format_datetime('medium', 'medium', locale) }}<br>
+    <b>{{ 'ntmb.context.to'|trans }}</b> : {{ to_address }}<br>
+    <b>{{ 'ntmb.context.subject'|trans }}</b> : {{ subject }}<br>
+    <br>
+    <div class="adm">
+        <div id="q_{{ a }}" class="ajR h4" aria-label="Masquer le contenu abrégé" aria-expanded="true"
+             data-tooltip="Masquer le contenu abrégé">
+            <div class="ajT"></div>
+        </div>
+    </div>
+    <div class="im">{{ email_historical|raw }}</div>
+</div>
+
+<style>
+    {% include '@NicotecMailbox/email/rs.css.twig' %}
+</style>
+

@@ -1,0 +1,8 @@
+monolog:
+    handlers:
+        mailRead:
+            type:     stream
+            path:     '%kernel.logs_dir%/ntmailbox/mailRead.log'
+            channels: [mailRead]
+    
+    channels: [mailRead]

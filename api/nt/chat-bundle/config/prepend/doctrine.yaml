@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecChatBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\ChatBundle\Entity'
+                alias: 'NicotecChatBundle'

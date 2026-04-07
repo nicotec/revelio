@@ -1,0 +1,12 @@
+submit: Enregistrer la configuration
+
+choices:
+    add: Additionner les nombres
+    update: Les vides sont complétés
+    update_with_null: Conserve les vides
+    ignore: Pas de mise à jour
+    collection: Fusionner leurs éléments
+    _deleteDedupe: Les doublons seront effacés à la fin du traitement.
+    yes: Oui
+    basket: Corbeille
+    no: Non

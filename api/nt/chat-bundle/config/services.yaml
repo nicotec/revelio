@@ -1,0 +1,21 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+#            $ntChatDbDriver: '%nt.chat.dbDriver%'
+
+    Nicotec\ChatBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Repository,Tests}'
+
+    Nicotec\ChatBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: ['controller.service_arguments']
+
+    Nicotec\ChatBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: ['doctrine.repository_service']
+

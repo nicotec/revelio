@@ -1,0 +1,13 @@
+nicotec_emailing:
+    storage: '%storage%'
+    relative_url: '%relative_url%'
+    domain_full: '%domain_full%'
+    lookup_apikey: ~ # @todo
+    email_dev_send: '%email_dev_send%'
+
+
+#framework:
+#    messenger:
+#        routing:
+#        # Route your messages to the transports
+#        # 'App\Message\YourMessage': async

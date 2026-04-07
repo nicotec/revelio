@@ -1,0 +1,4 @@
+#nt_orchestra:
+#    prefix: '%prefix_api%'
+#    resource: '@NicotecOrchestraBundle/config/routes.yaml'
+

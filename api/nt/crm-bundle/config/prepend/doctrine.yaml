@@ -1,0 +1,18 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecCrmBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\CrmBundle\Entity'
+                alias: 'NicotecCrmBundle'
+            StofDoctrineExtensionsBundle: ~
+        dql:
+            string_functions:
+                regexp: DoctrineExtensions\Query\Mysql\Regexp
+                concat_ws: DoctrineExtensions\Query\Mysql\ConcatWs
+                group_concat: DoctrineExtensions\Query\Mysql\GroupConcat
+            datetime_functions:
+                year: DoctrineExtensions\Query\Mysql\Year
+ 

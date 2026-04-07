@@ -1,0 +1,66 @@
+{% extends twig_parent %}
+
+{% trans_default_domain 'dedupe' %}
+
+{% block body %}
+    <div class="col-md-12" style="background-color:#ffffff">
+        <h1>Dédoublonnage</h1>
+
+        <hr/>
+
+        {% block breadcrumb %}{% endblock %}
+
+        {#<div class="btn-group" role="group">#}
+        {#<a href="{{ path('ntde_index') }}"#}
+        {#class="btn btn-default {% if active == 'index' %}active{% endif %}">#}
+        {#<span class="glyphicon glyphicon-home"></span> &nbsp;&nbsp;Accueil#}
+        {#</a>#}
+        {#<a href="{{ path('dedupe.profile.index') }}"#}
+        {#class="btn btn-default {% if active == 'profile' %}active{% endif %}">#}
+        {#<span class="glyphicon glyphicon-star-empty"></span> &nbsp;&nbsp;Par profile#}
+        {#</a>#}
+        {#<a href="{{ path('dedupe.custom.index') }}"#}
+        {#class="btn btn-default {% if active == 'custom' %}active{% endif %}">#}
+        {#<span class="glyphicon glyphicon-search"></span> &nbsp;&nbsp;Personnalisé#}
+        {#</a>#}
+        {#{% if active == 'dedupe' %}#}
+        {#<a href="#" class="btn btn-default {% if active == 'dedupe' %}active{% endif %}">#}
+        {#<span class="glyphicon glyphicon-compressed"></span> &nbsp;&nbsp;En cours#}
+        {#</a>#}
+        {#{% endif %}#}
+        {#<a href="#" class="list-group-item" {% if active == '5' %}active{% endif %}>Historique</a>#}
+        {#<a href="#" class="list-group-item" {% if active == '6' %}active{% endif %}>Corbeilles</a>#}
+        {#</div>#}
+
+        <hr>
+
+        {% block dedupe %}
+        {% endblock %}
+    </div>
+
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+
+    <script>
+        $(function () {
+            $('#dedupe-submit-elements').click(function () {
+                $('#dedupe-type').val($('#dedupe-type-value').val());
+                $('#dedupe-form-elements').submit();
+            });
+
+            $('#dedupe-select-value').change(function () {
+                if ($(this).val() === '1') {
+                    $('.dedupe-table').find("tr").addClass("checked");
+                    $('.dedupe-table').find("input").prop("checked", true);
+                } else if ($(this).val() === '2') {
+                    $('.dedupe-table').find("tr").removeClass("checked");
+                    $('.dedupe-table').find("input").prop("checked", false);
+                }
+            });
+        });
+    </script>
+{% endblock %}
+
+

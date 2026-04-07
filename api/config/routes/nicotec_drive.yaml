@@ -1,0 +1,4 @@
+nt_drive:
+    prefix: '%prefix_api%'
+    resource: '@NicotecDriveBundle/config/routes.yaml'
+

@@ -1,0 +1,8 @@
+ntmb:
+    context:
+        from: 'De'
+        to: 'À'
+        submit_date: 'Envoyé'
+        subject: 'Objet'
+        male_pronoun: 'le'
+        wrote: 'a écrit'

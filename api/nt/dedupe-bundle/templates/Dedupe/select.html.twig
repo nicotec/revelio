@@ -1,0 +1,172 @@
+{% extends '@NicotecDedupe/layout.html.twig' %}
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('ntde_index') }}">Accueil</a></li>
+            <li class="breadcrumb-item">{{ modelNameTrans }}</li>
+
+            {% if app.request.get('custom') == false %}
+                <li class="breadcrumb-item">Options par profile</li>
+            {% else %}
+                <li class="breadcrumb-item">Options personnalisées</li>
+            {% endif %}
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block dedupe %}
+    <h2>Sélectionner les options de comparaison :</h2>
+
+    <ul class="nav nav-pills">
+        <li class="nav-item mb-3 me-2 {% if app.request.get('custom') == false %} active{% endif %}">
+            <a href="{{ path('ntde_select', { 'modelName' : app.request.get('modelName') }) }}"
+               class="btn btn-primary btn-lg"
+               role="button"
+            >
+                Options par profile
+            </a>
+        </li>
+        <li class="nav-item mb-3 me-2 {% if app.request.get('custom') == false %} active{% endif %}">
+            <a href="{{ path('ntde_select', { 'modelName' : app.request.get('modelName'), 'custom' : true }) }}"
+               class="btn btn-primary btn-lg"
+               role="button"
+            >
+                Options personnalisées
+            </a>
+        </li>
+    </ul>
+
+    <br>
+
+    <form action="{{ path('ntde_calculation') }}" method="get" name="form">
+        <input type="hidden" name="model" value="{{ modelName }}">
+
+        {% if app.request.get('custom') == false %}
+            <div class="row">
+                <br>
+                <div class="col-md-4" align="right">
+                    Méthode de dédoublonnage <span class="label label-primary">{{ app.request.get('model') }}</span>
+                </div>
+                <div class="col-md-8">
+                    <select class="form-control" name="profile">
+                        {% for profile in profiles %}
+                            <option value="{{ profile.slug }}"> {{ profile.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+        {% else %}
+            {# <h3>Sélectionner les champs à comparer : #}
+            {# <span class="label label-primary">{{ app.request.get('model') }}</span> #}
+            {# </h3> #}
+
+            <h3>Etape 1 - sélectionner les attributs à comparer à 100%</h3>
+
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="form-group" style="background-color: #f1f1f1;padding: 10px">
+                        {% for attribute in attributes %}
+                            <div class="col-md-4">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" value="{{ attribute.name }}" name="firstAttributes[]">
+                                    {{ attribute.label }}
+                                    <span class="badge">{{ attribute.type }}</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4" align="right">
+                    Détections des doublons
+                </div>
+                <div class="col-md-2">
+                    <select name="percentSimilar" class="form-control">
+                        {% for i in 100..1 %}
+                            <option>{{ i }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    (100% conseillé)
+                </div>
+            </div>
+
+            <hr>
+
+            <h3>Etape 2 - sélectionner les attributs pour le calcul de ressemblances sur les résultats de l'étape 1</h3>
+
+            <div class="col-md-12">
+                <div class="form-horizontal">
+                    <div class="form-group" style="background-color: #f1f1f1;padding: 10px">
+                        {% for attribute in attributes %}
+                            <div class="col-md-4">
+                                <label class="checkbox-inline">
+                                    <input type="checkbox" value="{{ attribute.name }}"
+                                           name="lastAttributes[]">
+                                    {{ attribute.label }}
+                                    <span class="badge">{{ attribute.type }}</span>
+                                </label>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-4" align="right">
+                    Comparaison des doublons
+                </div>
+                <div class="col-md-2">
+                    <select name="percentResultAuthorize" class="form-control">
+                        {% for i in 100..1 %}
+                            {% if i == 50 %}
+                                <option selected>{{ i }}</option>
+                            {% else %}
+                                <option>{{ i }}</option>
+                            {% endif %}
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    (50% minimum)
+                </div>
+            </div>
+        {% endif %}
+
+        <hr>
+
+        <div class="row">
+            <div class="col-md-4" align="right">
+                Associer à une requête:
+            </div>
+            <div class="col-md-8">
+                <select class="form-control" name="query">
+                    {% for query in querys %}
+                        <option value="{{ query.name }}"> {{ query.trans }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-md-4" align="right">
+
+            </div>
+            <div class="col-md-8">
+                <button type="submit" class="btn btn-success">Executer</button>
+            </div>
+        </div>
+
+    </form>
+    <br>
+    <br>
+    <br>
+    <br>
+{% endblock %}

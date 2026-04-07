@@ -1,0 +1,12 @@
+{% if ms.fetchmail.bodyHtml %}
+    <div class="email_apercu">
+        <iframe src="{{ asset(apercu(ms.fetchmail.bodyHtml)) }}" frameborder="0" style="width:100%;height:600px;"></iframe>
+    </div>
+{% endif %}
+
+{% if ms.fetchmail.body %}
+    <div class="email_apercu" style="display: none">
+        <iframe src="{{ asset(apercu(ms.fetchmail.body, true)) }}" frameborder="0" style="width:100%;height:390px;"></iframe>
+    </div>
+{% endif %}
+

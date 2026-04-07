@@ -1,0 +1,50 @@
+{
+    "name": "nicotec/emailing-bundle",
+    "type": "symfony-bundle",
+    "description": "emailing server",
+    "license": "proprietary",
+    "deprecated": "https://github.com/nicotec/CwsMailBounceHandler",
+    "keywords": [
+        "server",
+        "emailing"
+    ],
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "cron/cron-bundle": "^3.0",
+        "doctrine/doctrine-fixtures-bundle": "^3",
+        "ext-dom": "*",
+        "html2text/html2text": "^4.3",
+        "mailgun/mailgun-php": "^3.5",
+        "nicotec/crm-bundle": "@dev",
+        "nyholm/psr7": "^1.4.1",
+        "stof/doctrine-extensions-bundle": "^1.7",
+        "symfony/doctrine-messenger": "7.*",
+        "symfony/filesystem": "7.*",
+        "symfony/finder": "7.*",
+        "symfony/http-client": "7.*",
+        "symfony/mailer": "7.*",
+        "symfony/notifier": "7.*",
+        "symfony/translation": "7.*",
+        "twig/intl-extra": "^v3.3.5"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\EmailingBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\EmailingBundle\\Tests\\": "tests/"
+        }
+    }
+}
+

@@ -1,0 +1,5 @@
+framework:
+    messenger:
+        routing:
+            'Nicotec\EmailingBundle\Message\RecipientAdd': async
+            'Nicotec\EmailingBundle\Message\CampaignSend': async

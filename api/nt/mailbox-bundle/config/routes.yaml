@@ -1,0 +1,5 @@
+nt-mailbox-bundle:
+    resource: "../src/Controller/"
+    prefix: "/api"
+    name_prefix: "api_ntmb_"
+    type: "annotation"

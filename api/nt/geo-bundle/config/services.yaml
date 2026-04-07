@@ -1,0 +1,24 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntGeoDbDriver: '%nt.geo.db_driver%'
+            $ntGeoManager: '%nt.geo.manager%'
+            $ntGeoModelLocations: '%nt.geo.model_locations%'
+            $ntGeoRapport: '%nt.geo.rapport%'
+
+    Nicotec\GeoBundle\:
+        resource: '../src/*'
+        exclude: '../src/{DependencyInjection,Controller,Filter,Elasticsearch,Entity,Document,Migrations,Tests}'
+
+    Nicotec\GeoBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: ['controller.service_arguments']
+
+    Nicotec\GeoBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: ['doctrine.repository_service']
+

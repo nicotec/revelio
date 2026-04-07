@@ -1,0 +1,22 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntDrStorage: '%ntdr.storage%'
+#            $ntDriveDbDriver: '%nt.drive.dbDriver%'
+
+    Nicotec\DriveBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Tests}'
+
+    Nicotec\DriveBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: ['controller.service_arguments']
+
+    Nicotec\DriveBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: ['doctrine.repository_service']
+

@@ -1,0 +1,125 @@
+{% extends '@App/Security/layout_secu.html.twig' %}
+
+{% block body %}
+    <div class="back_login" style="background-color: #bdd6f1">
+        <div>
+            <div class="form-signin">
+                <form action="{{ path('admin.login') }}"
+                      method="post"
+                      id="login"
+                      class="form-horizontal"
+                      autocomplete="off"
+                >
+                    <div align="center">
+                        <img src="{{ asset(app.session.get('client.logo'))|imagine_filter('login') }}"
+                             alt="{{ client_name }} - {{ app.session.get('client.logo') }}" id="logo">
+                    </div>
+
+                    <br>
+                    {# {% if logo %} #}
+                    {# <div id="logo_login"> #}
+                    {# <div id="logo_client" align="center"> #}
+                    {# <img src="{{ logo }}" alt="logo"> #}
+                    {# </div> #}
+                    {# </div> #}
+                    {# <br> #}
+                    {# {% endif %} #}
+                    {% if error %}
+                        <div
+                            class="alert alert-danger">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+                        <!--<div class="alert alert-danger">Identification incorrecte</div>-->
+                    {% endif %}
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <span class="glyphicon glyphicon-user"></span>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="text" id="username" name="_username"
+                                   value="{% if app.debug %}{{ 'supportfdm@fdmanagement.fr' }}{% else %}{{ lastUsername }}{% endif %}"
+                                   class="form-control control-animate"
+                                   placeholder="Adresse email"
+                                   required="required"
+                                   autocomplete="off"
+                                   autofocus>
+                            <span class="highlight"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <div class="col-md-2">
+                            <span class="glyphicon glyphicon-lock"></span>
+                        </div>
+                        <div class="col-md-10">
+                            <input type="password"
+                                   id="password"
+                                   name="_password"
+                                   class="form-control control-animate"
+                                   required="required"
+                                   autocomplete="off"
+                                   placeholder="Mot de passe">
+                            <span class="highlight"></span>
+                            <span class="bar"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <div class="col-md-6">
+                            <a href="{{ path('admin.formRecall') }}"
+                               class="btn btn-link" type="button">
+                                Mot de passe oublié ?
+                            </a>
+                        </div>
+
+                        <div class="col-md-6" align="center">
+                            <button class="btn btn-animate btn-blue">
+                                S'identifier
+                            </button>
+                        </div>
+                    </div>
+                </form>
+
+                {% if client_name == 'engie' %}
+                <div class="col-md-12">
+                    <br>
+                    <br>
+                    <div style="padding: 20px;background: #ffffff">
+                    <span style="text-justify: auto;font-size: 12px;">
+Attention, vous accédez à un espace vous permettant de renseigner librement des informations sur le compte des
+actionnaires ou contacts du groupe Engie.
+Pour rappel, vous devez impérativement rédiger des commentaires objectifs et jamais excessifs ou insultants.
+<span class="text-danger">Toute donnée considérée comme sensible (origine raciale ou ethnique, opinions politiques, philosophiques ou
+religieuses, appartenance syndicale, données relatives à la santé ou à la vie sexuelle, infractions,
+    condamnations, mesure de sûreté) doit être exclue.</span> En cas de doute, vous pouvez contacter
+<a href="mailto:actionnaires@engie.com">actionnaires@engie.com</a> qui vous indiquera ce qu’il est possible de
+rédiger pour ne pas porter atteinte aux droits des actionnaires ou contacts du groupe Engie.
+<br>
+<br>
+Pour information, sachez que cet espace fait régulièrement l’objet d’un nettoyage afin de supprimer toute donnée interdite et que les personnes dont les données sont traitées peuvent accéder sur simple demande aux commentaires les concernant
+                </span>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            {% if app.debug %}
+                <br>
+                <div class="form-signin form-debug" align="center">
+                    <br>Client: <b>{{ client_name }}</b>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+{% endblock %}
+
+
+{% block js %}
+    <script type="text/javascript">
+        // $(function () {
+        //     $('.form-signin').addClass('animated fadeIn');
+        //     $('.form-signin').one('webkitAnimationEnd mozAnimationEnd MSAnimationEnd oanimationend animationend', function () {
+        //         $('.form-signin').removeClass('animated fadeIn');
+        //     });
+        // });
+    </script>
+{% endblock %}
+

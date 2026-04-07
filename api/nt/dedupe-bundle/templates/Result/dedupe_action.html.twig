@@ -1,0 +1,21 @@
+<a href="{{ path(root_prefix ~ 'fusionOptions', { 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+   class="btn btn-default btn-sm" data-container="body">
+    <span class="glyphicon glyphicon-cog" aria-hidden="true"></span> Configurer
+</a>
+<a href="{{ path(root_prefix ~ 'fusion', { 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+   class="btn btn-success btn-sm" data-container="body">
+    Dédoublonner ({{ ar.counts.isOk }})
+</a>
+<a href="{{ path(root_prefix ~ 'movementReset', { 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+   class="btn btn-warning btn-sm" data-container="body">
+    <span class="glyphicon glyphicon-repeat" aria-hidden="true"></span> Désassocier
+</a>
+<a href="{{ path(root_prefix ~ 'profileReset', { 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+   class="btn btn-danger btn-sm" data-container="body">
+    <span class="glyphicon glyphicon-remove" aria-hidden="true"></span> Recommencer
+</a>
+{#<button type="button" class="btn btn-default btn-sm" data-container="body" data-toggle="popover"#}
+            {#data-placement="bottom"#}
+            {#data-content="reference: {{ ar.profile.timeReference }} / similarity: {{ ar.profile.timeSimilarity }} / result: {{ ar.profile.timeResult }} / Memory: {{ ar.profile.memoryUsage }}">#}
+            {#?#}
+            {#</button>#}

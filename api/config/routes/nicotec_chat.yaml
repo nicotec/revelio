@@ -1,0 +1,4 @@
+nt_chat:
+    prefix: '%prefix_api%'
+    resource: '@NicotecChatBundle/config/routes.yaml'
+

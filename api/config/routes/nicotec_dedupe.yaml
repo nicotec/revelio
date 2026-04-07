@@ -1,0 +1,3 @@
+nt_dedupe:
+    prefix: '/docs'
+    resource: '@NicotecDedupeBundle/config/routes.yaml'

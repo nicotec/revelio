@@ -1,0 +1,25 @@
+{% extends '@NicotecDedupe/layout.html.twig' %}
+
+{% block dedupe %}
+    <h2>Sélectionner un modèle</h2>
+
+    <ul class="nav flex-column">
+        {% for modelConfig in modelConfigs %}
+            <li class="nav-item mb-2">
+                <a href="{{ path('ntde_select', { 'modelName' : modelConfig.name } ) }}"
+                   class="btn btn-primary btn-lg"
+                   role="button"
+                >
+                    {{ modelConfig.trans }}
+                </a>
+            </li>
+        {% endfor %}
+    </ul>
+
+    <hr>
+
+    <h2>Statistiques</h2>
+    <p>
+        <a href="{{ path('ntde_stat') }}">Statistiques</a>
+    </p>
+{% endblock %}

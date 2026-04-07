@@ -1,0 +1,72 @@
+<?php
+
+namespace Nicotec\EventBundle\Manager;
+
+use Doctrine\Persistence\ManagerRegistry;
+use Doctrine\Persistence\ObjectManagerDecorator;
+
+/**
+ * @deprecated
+ */
+class EventManager extends ObjectManagerDecorator
+{
+    private $registry;
+    private $dbDriver;
+
+    public function __construct(ManagerRegistry $registry, string $ntEventDbDriver, string $ntEventManager = null)
+    {
+        $this->registry = $registry;
+        $this->dbDriver = $ntEventDbDriver;
+        $this->wrapped = $this->registry->getManager($ntEventManager);
+    }
+
+    private function getModelName($className = null)
+    {
+        $dir = false;
+
+        if ($this->dbDriver === 'orm') {
+            $dir = 'Entity';
+        } elseif ($this->dbDriver === 'mongodb') {
+            $dir = 'Document';
+        }
+
+        if ($className) {
+            return str_replace(['\Entity\\', '\Document\\'], '\\' . $dir . '\\', $className);
+        }
+
+        return null;
+    }
+
+    public function createModel($className = null)
+    {
+        $class = $this->getModelName($className);
+
+        return new $class;
+    }
+
+    public function getRepository($className)
+    {
+        return parent::getRepository($this->getModelName($className));
+    }
+
+    public function find($className, $id)
+    {
+        return parent::find($this->getModelName($className), $id);
+    }
+
+    public function clear(): void
+    {
+        parent::clear();
+    }
+
+    public function deleteLifecycleCallbacks(string $className): void
+    {
+        if ($this->dbDriver === 'orm') {
+            /** @var \Doctrine\ORM\Mapping\ClassMetadata $cm */
+            $cm = $this->wrapped->getClassMetadata($className);
+            $cm->setLifecycleCallbacks([]);
+        } elseif ($this->dbDriver === 'mongodb') {
+            //@todo
+        }
+    }
+}

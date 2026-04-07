@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecDedupeBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\DedupeBundle\Entity'
+                alias: 'NicotecDedupeBundle'

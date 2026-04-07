@@ -1,0 +1,130 @@
+{#
+ - Ajout du système de couleur par boite
+ -
+#}
+
+<div class="row ombre_lollipop">
+    <div class="corps_bal table-responsive">
+
+        <table class="table mail_recu">
+
+            {% for email in mailbox.pager %}
+                <tr class="{% if email.isSeen == false %}mail_nonlu {% endif %}unchecked"
+                    data-url="{{ path('mailbox.apercu', { 'id' : email.id, 'action' : action, 'page' : currentPage  } ) }}"
+                    data-id="{{ email.id }}">
+
+                    <td class="selection" align="middle">
+                        <div>
+                            <div class="pile" style="background: {{ color_theme }};">
+                                <div align="center">
+                                    {{ email.fromaddress[:1]|capitalize }}
+                                </div>
+                            </div>
+                            <div class="face">
+                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </td>
+
+                    {#                    <td width="25" align="middle">
+                                            {% if email.isSeen %}
+                                                <span class="glyphicon glyphicon-star-empty" style="color: #cccccc; font-size: 15px"></span>
+                                            {% else %}
+                                                <span class="glyphicon glyphicon-star" style="color: #ffe100; font-size: 15px"></span>
+                                            {% endif %}
+                                        </td>
+                    #}
+
+                    <td class="email open">
+                        <span>{{ email.fromaddress }}</span>
+                    </td>
+
+                    <td class="subject open">
+                        <div>
+                            <div>
+                                {{ email.subject }}
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="response open">
+                        {% set count = email.fetchmailReponses.count() %}
+                        {% if count %}
+                            {% set last = email.fetchmailReponses.last() %}
+                            {% if(last.date) %}
+                                <span
+                                        class="gpanel_open"
+                                        data-placement="top"
+                                        data-original-title="Réponse envoyée"
+                                >
+                                    <span class="glyphicon glyphicon-share-alt" style="color: #26e073"></span>
+                                </span>
+                            {% else %}
+                                <span
+                                        class="gpanel_open "
+                                        data-placement="top"
+                                        data-original-title="{% if count > 1 %}{{ count }}ème r{% else %}R{% endif %}éponse en cours"
+                                >
+                                    <span class="glyphicon glyphicon-share-alt" style="color: #bbbbbb"></span>
+                                </span>
+                            {% endif %}
+                        {% endif %}
+                    </td>
+
+                    <td class="attachment open">
+                        {% set nbrAttachment = email.fetchmailAttachmentss|length %}
+                        {% if nbrAttachment > 0 %}
+                            <span class="glyphicon glyphicon-paperclip" style="color: #aaaaaa"></span>
+                        {% else %}
+                            <!--<span class="glyphicon glyphicon-paperclip" style="color: #cccccc"></span>-->
+                        {% endif %}
+                    </td>
+
+                    <td class="date open">
+                        {% if email.date|date('Ymd') == 'now'|date('Ymd') %}
+                            {{ email.date|format_datetime('none', 'short') }}
+                        {% else %}
+                            {{ email.date|format_datetime('medium', 'none')|slice(0, -5) }}
+                        {% endif %}
+                    </td>
+
+                    <td class="compte">
+                        <a nohref class="panel_open"
+                           data-placement="left"
+                           data-original-title="{{ email.fetchmailAccount.email }}"
+                           style="background: {{ email.fetchmailAccount.color|default('#cccccc') }}"
+                        ></a>
+                    </td>
+                </tr>
+
+            {% endfor %}
+
+        </table>
+
+        <div class="pager">{{ mailbox.pagination|raw }}</div>
+
+    </div>
+</div>
+
+
+{#<script type="text/javascript">#}
+    {#$(function () {#}
+
+        {#$('a, button, span, i, .glyphicon').tooltip();#}
+
+        {#/* patch à enlever */#}
+        {#$('.view_email2').on('click touchstart', function () {#}
+            {#var url = $(this).data('url');#}
+
+            {#$('.loader').fadeIn('slow');#}
+
+            {#$.post(url, {view: true}, function (request) {#}
+                {#$('.corps_bal_mails').html(request.html);#}
+                {#$('.loader').fadeOut('slow');#}
+                {#$('.check_all').show();#}
+            {#});#}
+        {#});#}
+
+    {#});#}
+{#</script>#}
+

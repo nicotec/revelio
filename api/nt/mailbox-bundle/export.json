@@ -1,0 +1,18 @@
+{
+  "export": "doctrine2-annotation",
+  "zip": false,
+  "dir": "Bdd",
+  "params": {
+    "backupExistingFile": true,
+    "skipPluralNameChecking": false,
+    "enhanceManyToManyDetection": true,
+    "bundleNamespace": "Nicotec\\MailboxBundle",
+    "entityNamespace": "Nicotec\\MailboxBundle\\Entity",
+    "repositoryNamespace": "Nicotec\\MailboxBundle\\Entity",
+    "useAnnotationPrefix": "ORM\\",
+    "useAutomaticRepository": true,
+    "indentation": 4,
+    "filename": "%entity%.%extension%",
+    "quoteIdentifier": false
+  }
+}

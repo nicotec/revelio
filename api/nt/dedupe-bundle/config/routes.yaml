@@ -1,0 +1,10 @@
+nt-dedupe-bundle-html:
+    resource: "../src/Controller/Html/"
+    prefix: "/ntde"
+    type: "annotation"
+
+#nt-dedupe-bundle:
+#    resource: "../src/Controller/"
+#    prefix: "/ntde"
+#    name_prefix: "api_ntde_"
+#    type: "annotation"

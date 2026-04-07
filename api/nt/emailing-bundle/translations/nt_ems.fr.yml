@@ -1,0 +1,54 @@
+nt_em:
+    lt:
+        preview: "preview"
+        preview_info: "preview"
+        unsubscribe: "unsubscribe"
+        unsubscribe_info: "unsubscribe"
+        link: "link"
+        link_info: "link"
+        replace: "replace"
+        replace_info: "replace"
+        mailto: "mailto"
+        mailto_info: "mailto"
+        empty: "empty" #null
+        empty_info: "empty" #null_info
+        errors:
+            link:
+                html: "Html invalid : {message}"
+                mailto: "Le lien email est invalide : {email}"
+                broken: "Le lien est cassé {link} : {message}"
+                invalid: "Le lien est invalide {link} : {message}"
+            img:
+                dump: "Image non disponible : {message}"
+
+    form:
+        campaign:
+            error:
+                fromAddress:
+                fromName:
+                language:
+                isLanguageDefault:
+                subject:
+                textHtml:
+                textPlain:
+                serializeInfos:
+
+    campaign:
+        columns:
+            title: "Titre"
+            recipients: "Nb. destinataire"
+        read_only_info:
+            send_in_progress: "Campaign is being sent"
+            send_ok: "La campagne a déjà été envoyée"
+            pause: "L'envoi de la campagne a été mis en pause"
+            basket: "La campagne est dans la corbeille"
+            state:
+                in_construction: "En construction"
+                pause: "Pause"
+                must_be_sent_force: "Programmée (avec des avertissements)"
+                be_sent: "Programmée"
+                send_in_progress: "En cours d'envoie"
+                has_been_sent: "Envoyée"
+    
+    interface_subs:
+        home: 'Accueil'

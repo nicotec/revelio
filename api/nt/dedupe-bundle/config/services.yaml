@@ -1,0 +1,29 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntDedupeLocale: '%kernel.default_locale%'
+            $ntDedupeDbDriver: '%nt.dedupe.dbDriver%'
+            $ntDedupeManager: '%nt.dedupe.manager%'
+            $ntDedupeRootModel: '%nt.dedupe.rootModel%'
+            $ntDedupeCalculation: '%nt.dedupe.calculation%'
+            $ntDedupeMappings: '%nt.dedupe.mappings%'
+            $ntDedupeTwigParent: '%nt.dedupe.twig.twigParent%'
+
+    Nicotec\DedupeBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Tests}'
+
+    Nicotec\DedupeBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: ['controller.service_arguments']
+
+    Nicotec\DedupeBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: ['doctrine.repository_service']
+
+    Twig\Extra\Intl\IntlExtension: ~
+

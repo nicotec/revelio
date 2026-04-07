@@ -1,0 +1,4 @@
+nt_geo:
+    prefix: '%prefix_api%'
+    resource: '@NicotecGeoBundle/config/routes.yaml'
+

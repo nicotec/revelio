@@ -1,0 +1,42 @@
+{
+    "name": "nicotec/mailbox-bundle",
+    "type": "symfony-bundle",
+    "description": "api mailbox",
+    "license": "proprietary",
+    "keywords": [
+        "bundle",
+        "api",
+        "mailbox"
+    ],
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "ext-imap": "*",
+        "html2text/html2text": "^4.3.1",
+        "microsoft/microsoft-graph": "^1.67.0",
+        "nicotec/crm-bundle": "@dev",
+        "php-imap/php-imap": "^4.3",
+        "ramsey/uuid-doctrine": "^1.8",
+        "symfony/mailer": "7.*",
+        "symfony/translation": "7.*",
+        "symfony/twig-bundle": "7.*"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\MailboxBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\MailboxBundle\\Tests\\": "tests/"
+        }
+    }
+}

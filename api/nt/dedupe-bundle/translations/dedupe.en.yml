@@ -1,0 +1,12 @@
+submit: Save
+
+choices:
+    add: add!
+    update: update!
+    update_with_null: update_with_null!
+    ignore: ignore!
+    collection: collection!
+    _deleteDedupe: _deleteDedupe!
+    yes: yes!
+    basket: basket!
+    no: no!

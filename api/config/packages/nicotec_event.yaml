@@ -1,0 +1,7 @@
+nicotec_event:
+    storage: '%storage%'
+    relative_url: '%relative_url%'
+    email_dev_send: '%email_dev_send%'
+    listener_send: 'Nicotec\EmailingBundle\EventListener\SendEvent'
+    listener_mailbox: 'Nicotec\MailboxBundle\EventListener\EmailMessageEvent'
+

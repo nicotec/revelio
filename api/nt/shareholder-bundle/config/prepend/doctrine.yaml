@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecShareholderBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\ShareholderBundle\Entity'
+                alias: 'NicotecShareholderBundle'

@@ -1,0 +1,54 @@
+{% set filedir = 'BoAdminBundle:Messagerie:apercu/elements/' %}
+
+<div class="navbar_apercu">
+
+    <div id="headerMailceceived">
+
+        {% include filedir ~ 'retour_b.html.twig' %}
+        {% include filedir ~ 'separateur.html.twig' %}
+
+        {% include filedir ~ 'non_lu_b.html.twig' %}
+
+        {% include filedir ~ 'separateur.html.twig' %}
+
+        {% include filedir ~ 'repondre_b.html.twig' %}
+        {% include filedir ~ 'transferer_b.html.twig' %}
+
+        {% include filedir ~ 'separateur.html.twig' %}
+
+        {% include filedir ~ 'archiver_b.html.twig' %}
+
+        <!--<button class="btn btn-primary btn-sm mail_options" data-url="{#{ path('admin.messagerie.spamdomaine', { 'id' : ms.fetchmail.id }) }#}">Spam (domaine)</button>-->
+        {% include filedir ~ 'separateur.html.twig' %}
+
+        {% include filedir ~ 'spam_b.html.twig' %}
+        {% include filedir ~ 'supprimer_b.html.twig' %}
+        <!--<button class="btn btn-primary btn-sm mail_options">Fiche actionnaire</button>-->
+
+        {% include filedir ~ 'informations.html.twig' %}
+    </div>
+
+    {% include filedir ~ 'iframe_mail_apercu.html.twig' %}
+    {% include filedir ~ 'attachments.html.twig' %}
+</div>
+
+<br>
+
+{#<script type="text/javascript">#}
+    {#$(function() {#}
+
+        {#/* @todo patch à enlever */#}
+        {#$('.view_email2').on('click touchstart', function() {#}
+            {#var url = $(this).attr('data-url');#}
+
+            {#$('.loader').fadeIn('slow');#}
+
+            {#$.post(url, {view: true}, function(data) {#}
+                {#$('.corps_bal_mails').html(data.html);#}
+                {#$('.loader').fadeOut('slow');#}
+                {#$('.check_all').show();#}
+            {#});#}
+        {#});#}
+
+    {#});#}
+{#</script>#}

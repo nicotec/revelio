@@ -1,0 +1,63 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    {% set token = 'coming soon' %}
+    <h1 class="page-header" id="oauth2">Formulaire Api L'Oréal</h1>
+
+
+    <h2 class="page-header">Listes des urls</h2>
+
+    <img src="{{ asset('assets/api/images/loreal/list_form.png') }}" class="img-thumbnail">
+
+    <br>
+    <br>
+
+    <p>
+        Toutes les urls énumérées dans le swagger doivent comporter obligatoirement :
+    <ul>
+        <li>la variable de langue, <b>français ou anglais (fr/en)</b> directement dans l'url</li>
+        <li>la variable <b>access_token</b> en GET ou POST</li>
+    </ul>
+    </p>
+
+    <br>
+
+
+    <p>
+        FR
+        <br>
+        https://loreal.fdmanagement.fr/api/club/fr/ed?_format=json
+        &access_token=OTgzNWEwZDNlOGRkYmQ0YjFlYTBhNjcxN2RmNzQ1OTFkODVmOGQyNTVkOWE4MWQ2OTAzNzYzM2MxOWY4ZWM2NQ
+    </p>
+
+    <p>
+        EN
+        <br>
+        https://loreal.fdmanagement.fr/api/club/en/ed?_format=json
+        &access_token=OTgzNWEwZDNlOGRkYmQ0YjFlYTBhNjcxN2RmNzQ1OTFkODVmOGQyNTVkOWE4MWQ2OTAzNzYzM2MxOWY4ZWM2NQ
+    </p>
+
+    <br>
+    <br>
+
+    <h2 class="page-header">Récupérer le HTML des formulaires</h2>
+
+    <p>
+        Le format de retour contient :
+    <ul>
+        <li>html
+            <ul>
+                <li><b>content</b>: contient le html</li>
+            </ul>
+        </li>
+        <li><b>action</b>: lien de la soumission du formulaire</li>
+        <li><b>css</b>: style css</li>
+        <li><b>js</b>: javascript</li>
+    </ul>
+    </p>
+
+    <img src="{{ asset('assets/api/images/loreal/html.png') }}" class="img-thumbnail">
+    <img src="{{ asset('assets/api/images/loreal/css.png') }}" class="img-thumbnail">
+
+
+{% endblock %}

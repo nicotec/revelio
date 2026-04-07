@@ -1,0 +1,46 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    <h1>Documentation sur l'API des clubs</h1>
+
+    <h2>Les urls</h2>
+
+    <h3>Les urls de DEV et PROD</h3>
+
+    L'url de test
+    <pre>http://{{ client_name }}.nicolas.fdmanagement.fr/app_dev.php/api/...</pre>
+
+    L'url de production
+    <pre>https://{{ client_name }}.fdmanagement.fr/api/...</pre>
+
+    <p class="bg-info" style="padding: 10px">
+        Les préfix des urls seront à changer lors du passage du club en production
+    </p>
+
+
+    <h3>Les urls sécurisées</h3>
+
+    <p>
+        Un <code>access_token</code> valide est obligatoire pour toutes les adresses commençant par
+        <code>/api/club/user</code>
+        <br>Les urls sécurisées sont identifiables par une <b>icône clef</b> dans le <b>swagger</b>
+    </p>
+
+    Les autres urls sont en accès public:
+    <ul>
+        <li>la liste des événements</li>
+        <li>le formulaire d'inscription</li>
+        <li>...</li>
+    </ul>
+
+    <h3>L'url du formulaire d'inscription d'un actionnaire</h3>
+
+    Il faudra remplacer le formulaire ci-dessous :
+    <a href="http://www.suez-environnement.fr/finance/actionnaires-individuels/club-actionnaires/adherer"
+       target="_blank"
+    >
+        Formulaire d'inscription
+    </a>
+    <br>
+    par un bouton qui pointera vers le nouveau site et le nouveau formulaire.
+{% endblock %}

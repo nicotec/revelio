@@ -1,0 +1,3 @@
+nt_crm:
+    resource: '@NicotecCrmBundle/config/routes.yaml'
+

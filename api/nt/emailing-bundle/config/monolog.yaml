@@ -1,0 +1,9 @@
+monolog:
+    channels: [ 'emailing' ]
+    handlers:
+        emailing:
+            level: debug
+            type: stream
+            process_psr_3_messages: false
+            path: '%kernel.logs_dir%/ntemailing/emailing.log'
+            channels: [ 'emailing' ]

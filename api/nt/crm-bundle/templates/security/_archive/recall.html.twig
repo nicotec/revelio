@@ -1,0 +1,101 @@
+{% extends '@App/Security/layout_secu.html.twig' %}
+
+{% block body %}
+    <div class="back_login">
+        <div>
+            <div class="form-signin">
+
+                <form method="post"
+                      id="login"
+                      class="form-horizontal"
+                      autocomplete="off"
+                >
+                    <div class="modal-header">
+                        <a href="{{ path('admin.login') }}" class="close">&times;</a>
+                        <h2 class="modal-title" id="myModalLabel">Changer votre mot de passe</h2>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-warning" role="alert">
+                            Votre mot de passe doit respecter les critères suivants :
+                            <ul>
+                                <li>contenir {% if client_name != 'loreal' %}8{% else %}15{% endif %} caractères au
+                                    minimum
+                                </li>
+                                <li>une lettre majuscule</li>
+                                <li>une lettre minuscule</li>
+                                <li>un chiffre</li>
+                                {% if client_name == 'loreal' %}
+                                    <li>
+                                        un caratère spécial
+                                        <br>! @ # $ % ^ & * ( ) _ + - = [ ] { } ; ' : " \ | , . < > / ?
+                                    </li>
+                                {% endif %}
+                            </ul>
+                        </div>
+
+                        {% if error %}
+                            <div class="alert alert-danger" role="alert">
+                                {% if error == 'expire' %}
+                                    Le lien a expiré, vous devez recommencer.
+                                {% elseif error == 'noexist' %}
+                                    L'utilisateur n'existe pas, vous devez recommencer.
+                                {% elseif error == 'desactive' %}
+                                    L'utilisateur est désactivé, veuillez contacter le support technique.
+                                {% elseif error == 'incorrect' %}
+                                    Le mot de passe est incorrect, il doit comporter au moins
+                                    {% if client_name == 'loreal' %}
+                                        une majuscule, un chiffre, un caratère spécial et au minimum 15 caratères.
+                                    {% else %}
+                                        une majuscule, un chiffre et au minimum 8 caratères.
+                                    {% endif %}
+                                {% endif %}
+                            </div>
+                        {% endif %}
+
+                        {% if isSuccess %}
+                            <div class="alert alert-success" role="alert">
+                                Votre mot de passe a été changé
+                            </div>
+                        {% endif %}
+
+                        {% if isForm %}
+                            <h3>Mot de passe</h3>
+                            <input type="password"
+                                   name="_pw"
+                                   autocomplete="off"
+                                   class="form-control" autofocus>
+                            <h3>Mot de passe (répété)</h3>
+                            <input type="password"
+                                   name="_pw2"
+                                   autocomplete="off"
+                                   class="form-control">
+                        {% endif %}
+                    </div>
+
+                    <div class="modal-footer">
+                        <div class="col-md-12">
+                            {% if isRestart %}
+                                <a class="btn btn-primary" href="{{ path('admin.formRecall') }}">
+                                    Recommencer
+                                </a>
+                            {% endif %}
+
+                            {% if isForm %}
+                                <button type="submit" class="btn btn-primary">
+                                    Envoyer
+                                </button>
+                            {% endif %}
+
+                            {% if isSuccess %}
+                                <a class="btn btn-primary" href="{{ path('admin.login') }}">
+                                    Se connecter
+                                </a>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

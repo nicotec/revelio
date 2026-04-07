@@ -1,0 +1,181 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    <h1 class="page-header">Documentation Api</h1>
+
+    <h2 class="sub-header" id="home">Les 4 services</h2>
+
+    <section>
+        <h3>sellers -> machines</h3>
+
+        <p>
+            <span class="label label-success">POST</span> <code>{{ url_api }}/sellers/machines</code>
+        </p>
+
+    <pre>
+#extrait
+[
+    '<b style="color: red">sellers</b>' => [
+        'slug'         => 12,
+        'civilite'     => 'mr',
+        'nom'          => 'longuet',
+        'prenom'       => 'nicolas',
+        'societe'      => '3pi',
+        '...'          => ...,
+        '...'          => ...,
+        'updated'      => '',
+        'created'      => '',
+        '<b style="color: red">stocks</b>' => [
+            'slug'          => 22,
+            'titre_lot'     => '...',
+            'titre_oeuvre'  => '...',
+            '...'           => ...,
+            'updated'       => '20160101164502',
+            'created'       => '20160101164502',
+        ], [
+            'slug'          => 25,
+            'titre_lot'     => '...',
+            'titre_oeuvre'  => '...',
+            '...'           => ...,
+            'updated'       => '20160101164502',
+            'created'       => '20160101164502',
+       ],
+    ],
+]
+</pre>
+
+        <br>
+
+        <h4>Liste complètes des champs "sellers"</h4>
+
+        <table class="table" style="font-size: 12px">
+            <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Obligatoire</th>
+            </tr>
+            {% for name, seller in fSellers %}
+                <tr class="{% if seller.required %}success{% endif %}">
+                    <td>{{ name }}</td>
+                    <td>{{ seller.value }}</td>
+                    <td>
+                        {% if seller.required %}
+                            <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <h4>Liste complètes des champs "stock"</h4>
+
+        <table class="table" style="font-size: 12px">
+            <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Obligatoire</th>
+            </tr>
+            {% for name, fStock in fStocks %}
+                <tr class="{% if fStock.required %}success{% endif %}">
+                    <td>{{ name }}</td>
+                    <td>{{ fStock.value }}</td>
+                    <td>
+                        {% if fStock.required %}
+                            <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+
+        <br>
+
+        <p>
+            <span class="label label-success">POST</span> <code>{{ url_api }}/sellers/machines</code>
+        </p>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>machine -> buyer</h3>
+
+        <p>
+            <span class="label label-info">GET</span> <code>{{ url_api }}/machine/buyer</code>
+        </p>
+
+        <div class="alert alert-warning" role="alert">Voir le Swagger</div>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>buyers -> machines</h3>
+
+        <p>
+            <span class="label label-success">POST</span> <code>{{ url_api }}/buyers/machines</code>
+        </p>
+
+    <pre>
+'stocks' => [
+    [
+        'slug'          => 35,
+        'adjudication'  => 'text adjudication',
+        'retrait'       => 'text retrait',
+        'description'   => 'description abc',
+        'is_rfe'        => 0,
+        'is_after_sale' => 1,
+        'is_sold'       => 1,
+        'is_after_sale' => 0,
+        'is_sold'       => 1,
+        'localisation'  => 'paris',
+        'updated'       => '20160104164522',
+    ], [
+        'slug'          => 38,
+        'adjudication'  => 'text adjudication 2',
+        'retrait'       => 'text retrait 2',
+        'description'   => 'description abc 2',
+        'is_rfe'        => 1,
+        'is_after_sale' => 0,
+        'is_sold'       => 1,
+        'is_after_sale' => 1,
+        'localisation'  => 'paris',
+        'updated'       => '20160108010101',
+    ],
+],
+</pre>
+
+        <table class="table" style="font-size: 12px">
+            <tr>
+                <th>Name</th>
+                <th>Value</th>
+                <th>Obligatoire</th>
+            </tr>
+            {% for name, fStockBuyer in fStockBuyers %}
+                <tr class="{% if fStockBuyer.required %}success{% endif %}">
+                    <td>{{ name }}</td>
+                    <td>{{ fStockBuyer.value }}</td>
+                    <td>
+                        {% if fStockBuyer.required %}
+                            <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                        {% endif %}
+                    </td>
+                </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <hr>
+
+    <section>
+        <h3>machine -> seller</h3>
+
+        <p>
+            <span class="label label-info">GET</span> <code>{{ url_api }}/machine/seller</code>
+        </p>
+
+        <div class="alert alert-warning" role="alert">Voir le Swagger</div>
+    </section>
+{% endblock %}

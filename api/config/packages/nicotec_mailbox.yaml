@@ -1,0 +1,18 @@
+nicotec_mailbox:
+    storage: '%storage%'
+    relative_url: '%relative_url%'
+
+#monolog:
+#    handlers:
+#        mailRead:
+#            type:     stream
+#            path:     '%kernel.logs_dir%/%cn%/mailRead.log'
+#            channels: [mailRead]
+#            
+#    channels: [mailRead]
+
+
+#framework:
+#    translator:
+#        paths:
+#            - '%kernel.project_dir%/src/Nicotec/MailboxBundle/Resources/config/translations'

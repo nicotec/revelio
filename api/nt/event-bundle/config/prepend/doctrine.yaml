@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecEventBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\EventBundle\Entity'
+                alias: 'NicotecEventBundle'

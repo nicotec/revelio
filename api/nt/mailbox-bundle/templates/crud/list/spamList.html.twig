@@ -1,0 +1,28 @@
+{% if mailbox.pager|length %}
+
+    {% set filedir = mailbox.rootPrefix ~ 'crud/list/actions/' %}
+    {% set currentPage = mailbox.pager.currentPage() %}
+    {% set color_theme = '#ff9800' %}
+
+    <div class="alert alert-warning" role="alert">
+        <span class="glyphicon glyphicon-fire"></span>
+        Les messages se trouvant dans le dossier Spam depuis plus de 30 jours sont automatiquement supprimés
+    </div>
+
+    <div class="row">
+        <div class="navbar_bal" style="background: {{ color_theme }}">
+            {% include filedir ~ 'allSelectAction.html.twig' %}
+            {#{% include filedir ~ 'restoreAction.html.twig' %}#}
+            {% include filedir ~ 'noSpamAction.html.twig' %}
+            {% include filedir ~ 'archiveAction.html.twig' %}
+            {% include filedir ~ 'trashAction.html.twig' %}
+        </div>
+    </div>
+
+    {% include mailbox.rootPrefix ~ 'crud/list/lines/receivedLines.html.twig' %}
+
+{% else %}
+
+    {% include mailbox.rootPrefix ~ 'crud/list/lines/empty.html.twig' %}
+
+{% endif %}

@@ -1,0 +1,44 @@
+{% extends '@NicotecDedupe/layout.html.twig' %}
+
+{% form_theme form with ['bootstrap_3_horizontal_layout.html.twig', '@NicotecDedupe/Form/fields.html.twig'] %}
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('ntde_index') }}">Accueil</a></li>
+            <li class="breadcrumb-item">{{ modelNameTrans }}</li>
+
+            {% if app.request.get('custom') == false %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('ntde_select', { 'modelName' : modelName } ) }}">
+                        Options par profile
+                    </a>
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('ntde_select', { 'modelName' : modelName, 'custom' : true } ) }}">
+                        Options personnalisées
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="breadcrumb-item">Résultats</li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block dedupe %}
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Configurer le dédoublonnage</h2>
+
+            {{ form_start(form) }}
+            {{ form_row(form.submit) }}
+            {{ form_row(form._deleteDedupe) }}
+            <hr>
+            {{ form_widget(form) }}
+            {{ form_end(form) }}
+        </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,47 @@
+parameters:
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntCrmStorage: '%ntcrm.storage%'
+            $ntCrmRelativeUrl: '%ntcrm.relativeUrl%'
+            $ntCrmEmailAdmin: '%ntcrm.emailAdmin%'
+
+    Nicotec\CrmBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Util,Tests}'
+
+    Nicotec\CrmBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: [ 'controller.service_arguments' ]
+
+    Nicotec\CrmBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: [ 'doctrine.repository_service' ]
+    
+    #    Nicotec\CrmBundle\Services\Search\General\SearchGeneralState:
+    #        arguments:
+    #            - !tagged_iterator app.search.bar
+
+    Nicotec\CrmBundle\Services\Search\Emails\SearchEmails:
+        arguments:
+            - !tagged_iterator app.search.emails
+    
+    #    Nicotec\CrmBundle\Serializer\CrmNormalizer:
+    #        decorates: api_platform.hydra.normalizer.collection_filters
+    #        tags:
+    #            - { name: serializer.normalizer, priority: 100 }
+    
+    Nicotec\CrmBundle\Doctrine\Extension\SearchMemoryExportExtension:
+        tags:
+            - { name: api_platform.doctrine.orm.query_extension.collection, priority: -18 }
+
+
+#    Nicotec\CrmBundle\Doctrine\SearchAdvanceExtension:
+#        tags:
+#            - { name: api_platform.doctrine.orm.query_extension.collection, priority: 10000 }
+#            - { name: api_platform.doctrine.orm.query_extension.item, priority: 10000 }
+
+

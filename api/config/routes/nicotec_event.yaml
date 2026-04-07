@@ -1,0 +1,3 @@
+nt_event:
+    resource: '@NicotecEventBundle/config/routes.yaml'
+

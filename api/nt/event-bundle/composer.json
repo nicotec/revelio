@@ -1,0 +1,33 @@
+{
+    "name": "nicotec/event-bundle",
+    "type": "symfony-bundle",
+    "description": "event",
+    "license": "proprietary",
+    "keywords": [
+        "event"
+    ],
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "nicotec/crm-bundle": "@dev",
+        "symfony/translation": "7.*"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\EventBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\EventBundle\\Tests\\": "tests/"
+        }
+    }
+}

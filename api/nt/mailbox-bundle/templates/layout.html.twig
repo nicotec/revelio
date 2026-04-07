@@ -1,0 +1,128 @@
+{% extends 'BoAdminBundle::layout.html.twig' %}
+
+{% block js %}
+    {#<script>#}
+        {#$(document).on('click', '#boutton_synchro_bal', function() {#}
+            {#var urlSyncho = Routing.generate('admin.imap.getmailsfromimap');#}
+            {#$.post(urlSyncho, function() {#}
+                {#$('#btn_bal_inbox').click();#}
+                {##}
+                {#compte_boites();#}
+            {#});#}
+        {#});#}
+    {#</script>#}
+{% endblock %}
+
+{% block body %}
+
+    <div class="row rowbal">
+
+        <div class="col-md-2 menu_bal_left">
+
+            {#            <div align="center" class="email_vu">
+                            <h4>
+                                {{ emailEmetteur }}
+                            </h4>
+                        </div>
+            #}
+            <div>
+                <select class="form-control" id="bdrComptes">
+                    <option value="all">-- Toutes --</option>
+                    {% for compte in mailbox.comptes %}
+                        <option value="{{ compte.id }}" {% if compte.id == app.session.get('compteRestrictionId') %}selected{% endif %}>{{ compte.email }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            {#
+                        <br>
+                        <button class="btn_flat_gris btn_flat_max">
+                            <span class="glyphicon glyphicon-option-vertical"></span>
+                        </button>
+            #}
+            {#            <br>#}
+            <br>
+
+            <button class="btn_flat_vert btn_flat_max"
+                    data-url="{{ path('mailbox.mailEdit') }}"
+                    id="boutton_newmail">
+                <i class="glyphicon glyphicon-pencil"></i> Nouveau message
+            </button>
+
+            {% if app.debug == false %}
+                <button class="btn_flat_jaune btn_flat_max"
+                        style="margin-top:10px"
+                        id="boutton_synchro_bal"
+                        data-url="{{ path('mailbox.synchroniser') }}
+                        ">
+                    <i class="glyphicon glyphicon-refresh"></i> Synchroniser
+                </button>
+            {% else %}
+                <button class="btn_flat_jaune btn_flat_max"
+                        style="margin-top:10px"
+                        >
+                    <i class="glyphicon glyphicon-refresh"></i> Synchro. (inactif)
+                </button>
+            {% endif %}
+
+            <br>
+            <br>
+
+            <h3 id="titre_bal_left_dossiers" style="display: none"
+                data-url="{{ path('mailbox.compteboites') }}">Dossiers </h3>
+
+            <div id="menu_bal_left_dossiers">
+                <a nohref data-url="{{ path('mailbox.bdrList') }}"
+                   id="btn_bal_inbox"
+                   class="bouton_menu_bal view_email ombre_lollipop view_email_active">
+                    <span class="glyphicon glyphicon-inbox"></span> <span>Réception</span>
+                    <b class="badge" id="nb_boitereception"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.unreadList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop">
+                    <span class="glyphicon glyphicon-inbox"></span> <span>Non lus</span> <b class="badge"
+                                                                                            id="nb_enattente"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.draftList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop" style="border-left-color: #999999">
+                    <span class="glyphicon glyphicon-edit"></span> <span>Brouillons</span> <b class="badge"
+                                                                                              id="nb_brouillon"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.sendList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop" style="border-left-color: #999999">
+                    <span class="glyphicon glyphicon-send"></span> <span>Envoyés</span> <b class="badge"
+                                                                                           id="nb_envoye"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.archiveList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop">
+                    <span class="glyphicon glyphicon-check"></span> <span>Archivés</span> <b class="badge"
+                                                                                             id="nb_archive"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.spamList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop" style="border-left-color: #ff9800">
+                    <span class="glyphicon glyphicon-fire"></span> <span>Spam</span> <b class="badge" id="nb_spam"></b>
+                </a>
+                <a nohref data-url="{{ path('mailbox.trashList') }}"
+                   class="bouton_menu_bal view_email ombre_lollipop" style="border-left-color: #e51c23">
+                    <span class="glyphicon glyphicon-trash"></span> <span>Corbeille</span>
+                    <b class="badge" id="nb_supprimer"></b>
+                </a>
+            </div>
+
+            <br>
+
+            {#<button class="btn btn-default col-xs-2" id="annul_recherche_mail">
+                <i class="glyphicon glyphicon-remove"></i>
+            </button>#}
+
+            <div class="col-xs-10">
+                <input type="text" id="recherche_mail" class="form-control" placeholder="Rechercher">
+            </div>
+        </div>
+
+        <div class="col-md-10 corps_bal_mails" style="padding: 0;padding-right: 15px;">
+            {% include mailbox.rootPrefix ~ 'crud/list/bdrList.html.twig' %}
+        </div>
+
+    </div>
+
+{% endblock %}

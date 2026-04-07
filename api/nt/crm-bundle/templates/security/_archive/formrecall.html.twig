@@ -1,0 +1,57 @@
+{% extends '@App/Security/layout_secu.html.twig' %}
+
+{% block body %}
+    <div class="back_login">
+        <div>
+            <div class="form-signin">
+                <form method="post"
+                      id="login"
+                      class="form-horizontal"
+                      autocomplete="off"
+                >
+                    <div class="modal-header">
+                        <a href="{{ path('admin.login') }}" class="close">&times;</a>
+                        <h2 class="modal-title" id="myModalLabel">Rappel de mot de passe</h2>
+                    </div>
+                    <div class="modal-body">
+                        {% if error|default(false) %}
+                            <div class="alert alert-danger" role="alert">
+                                Email inconnu
+                            </div>
+                        {% endif %}
+
+                        {% if success|default(false) %}
+                            <div class="alert alert-success" role="alert">
+                                Un email vous à été envoyé
+                            </div>
+                        {% else %}
+                            <h3>Adresse email</h3>
+                            <input type="email"
+                                   name="email"
+                                   autocomplete="off"
+                                   class="form-control" placeholder="email" autofocus>
+                            <div class="row">
+                            <div class="col-md-12">
+                                <br>
+                                <input type="checkbox"
+                                       name="text"> Envoyer en format texte (si non reçu en Html)
+                                <br>
+                            </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="modal-footer">
+                        {% if success|default(false) == false %}
+                            <div class="col-md-12">
+                                <button type="submit" class="btn btn-primary">
+                                    Envoyer
+                                </button>
+                            </div>
+                        {% endif %}
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}
+

@@ -1,0 +1,101 @@
+<div class="row ombre_lollipop">
+    <div class="corps_bal table-responsive">
+
+        <table class="table mail_recu" border="0">
+
+            {% for email in mailbox.pager %}
+                <tr class="unchecked"  data-url="{{ path('mailbox.apercu', { 'id' : email.id, 'action' : action, 'page' : currentPage  } ) }}" data-id="{{ email.id }}">
+
+                    <td class="selection">
+                        <div>
+                            <div class="pile" style="background: {{ color_theme }};">
+                                <div align="center">
+                                    {{ email.toaddress[:1]|capitalize }}
+                                </div>
+                            </div>
+                            <div class="face">
+                                <span class="glyphicon glyphicon-ok" aria-hidden="true"></span>
+                            </div>
+                        </div>
+                    </td>
+
+                    {#
+                                    <td width="25" align="middle">
+                                        {% if email.isSeen %}
+                                        <span class="glyphicon glyphicon-star-empty" style="color: #cccccc; font-size: 15px"></span>
+                                        {% else %}
+                                        <span class="glyphicon glyphicon-star" style="color: #ffe100; font-size: 15px"></span>
+                                        {% endif %}
+                                    </td>
+                                    #}
+
+                    <td class="email open">
+                        <span style="color:#cccccc">A: </span>
+                        <span>{{ email.toaddress|replace({',': ', '}) }}</span>
+                    </td>
+
+                    <td class="subject open">
+                        <div>
+                            <div>
+                                {{ email.subject }}
+                            </div>
+                        </div>
+                    </td>
+
+                    <td class="attachment open">
+                        {% set nbrAttachment = email.fetchmailAttachmentss|length %}
+                        {% if nbrAttachment > 0 %}
+                            <span class="glyphicon glyphicon-paperclip" style="color: #888888"></span>
+                        {% else %}
+                            <!--<span class="glyphicon glyphicon-paperclip" style="color: #cccccc"></span>-->
+                        {% endif %}
+                    </td>
+
+                    <td class="date open">
+                        {% if email.date|date('Ymd') == 'now'|date('Ymd') %}
+                            {{ email.date|format_datetime('none', 'short') }}
+                        {% else %}
+                            {{ email.date|format_datetime('medium', 'none')|slice(0, -5) }}
+                        {% endif %}
+                    </td>
+                </tr>
+
+            {% else %}
+
+                <br>
+
+                <div class="col-md-12">
+                    <div class="alert alert-danger" role="alert">
+                        Cette boite ne contient aucun message
+                    </div>
+                </div>
+            {% endfor %}
+
+        </table>
+
+        <div class="pager">{{ mailbox.pagination|raw }}</div>
+
+    </div>
+</div>
+
+
+{#<script type="text/javascript">#}
+    {#$(function() {#}
+
+        {#$('a, button, span, i, .glyphicon').tooltip();#}
+
+        {#/* patch à enlever */#}
+        {#$('.view_email2').on('click touchstart', function() {#}
+            {#var url = $(this).data('url');#}
+
+            {#$('.loader').fadeIn('slow');#}
+
+            {#$.post(url, {view: true}, function(data) {#}
+                {#$('.corps_bal_mails').html(data.html);#}
+                {#$('.loader').fadeOut('slow');#}
+                {#$('.check_all').show();#}
+            {#});#}
+        {#});#}
+
+    {#});#}
+{#</script>#}

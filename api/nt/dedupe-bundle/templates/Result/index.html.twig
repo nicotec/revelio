@@ -1,0 +1,51 @@
+{% extends '@NicotecDedupe/layout.html.twig' %}
+
+{% block breadcrumb %}
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('ntde_index') }}">Accueil</a></li>
+            <li class="breadcrumb-item">{{ modelNameTrans }}</li>
+
+            {% if app.request.get('custom') == false %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('ntde_select', { 'modelName' : modelName } ) }}">
+                        Options par profile
+                    </a>
+                </li>
+            {% else %}
+                <li class="breadcrumb-item">
+                    <a href="{{ path('ntde_select', { 'modelName' : modelName, 'custom' : true } ) }}">
+                        Options personnalisées
+                    </a>
+                </li>
+            {% endif %}
+
+            <li class="breadcrumb-item">Résultats</li>
+        </ol>
+    </nav>
+{% endblock %}
+
+{% block dedupe %}
+    <div class="row">
+        <div class="col-md-12">
+            <h2>Résultats</h2>
+        </div>
+
+        <div class="col-md-6">
+            {% include '@NicotecDedupe/Result/count.html.twig' %}
+        </div>
+
+        <div class="col-md-6">
+            {% include '@NicotecDedupe/Result/dedupe_action.html.twig' %}
+        </div>
+
+        <div class="col-md-12">
+            {% include '@NicotecDedupe/Result/results.html.twig' %}
+        </div>
+    </div>
+{% endblock %}
+
+{% block js %}
+    {{ parent() }}
+{% endblock %}
+

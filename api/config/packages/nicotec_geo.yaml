@@ -1,0 +1,41 @@
+nicotec_geo:
+    rapport:
+        is_send: false #désactive l'email 'nicotec:geo:update', c'est 'app:geo:update' qui gère l'envoie du rapport général
+        subject: 'Rapport Geo'
+        from: 'supportfdm@fdmanagement.fr'
+        to: 'nicolas.longuet@fdmanagement.fr'
+    model_locations:
+#        actionnaire:
+#            class: 'Bo\AdminBundle\Entity\Actionnaire'
+#            attributes:
+#                address:
+#                    name: adresse3
+#                zipCode:
+#                    name: codePostal
+#                locality:
+#                    name: ville
+#                countryCode:
+#                    name: country
+#                updated:
+#                    name: updated
+#        tpi:
+#            class: 'Bo\AdminBundle\Entity\Tpi'
+#            attributes:
+#                address:
+#                    name: adresse3
+#                zipCode:
+#                    name: codePostal
+#                locality:
+#                    name: ville
+#                countryCode:
+#                    name: country
+#                updated:
+#                    name: updated
+
+bazinga_geocoder:
+    providers:
+        google_maps:
+            factory: Bazinga\GeocoderBundle\ProviderFactory\GoogleMapsFactory
+            options:
+                api_key: "AIzaSyAO_s_SOvw2WophtZ9KuHFyhklipZOdxJk"
+                #@todo api_key mettre dans Config

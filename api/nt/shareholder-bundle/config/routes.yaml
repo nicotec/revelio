@@ -1,0 +1,5 @@
+nt-shareholders-bundle:
+    resource: "../src/Controller/"
+    prefix: "/api"
+    name_prefix: "api_ntsh_"
+    type: "annotation"

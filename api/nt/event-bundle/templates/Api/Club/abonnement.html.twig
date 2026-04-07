@@ -1,0 +1,50 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+
+        <h1>Gestion des abonnements</h1>
+    <form action="{{ url('post_abonnements') }}?access_token={{ access_token }}"
+          method="post">
+        <div class="form-messages"></div>
+        <input type="hidden" name="type" value="mylistViewSubscriptions" id="type" placeholder=""
+               class="form-control champ ">
+        <div class="form-group "><label class="control-label" for="_subscription[1]">Lettre actionnaire :</label><input
+                    type="checkbox" name="form[21]" value="1" id="subscription[1]"
+                    placeholder="Lettre actionnaire"
+                    class="form-control champ " data-parsley-multiple="subscription1"></div>
+        <div class="form-group "><label class="control-label" for="_subscription[2]">E-mail actionnaire :</label><input
+                    type="checkbox" name="form[22]" value="1" id="subscription[2]"
+                    placeholder="E-mail actionnaire"
+                    class="form-control champ " data-parsley-multiple="subscription2"></div>
+        <div class="form-group "><label class="control-label" for="_subscription[3]">Rapport annuel par courrier
+                :</label><input type="checkbox" name="form[23]" value="1" id="subscription[3]"
+                                placeholder="Rapport annuel par courrier" class="form-control champ "
+                                data-parsley-multiple="subscription3"></div>
+        <div class="form-group "><label class="control-label" for="_subscription[4]">Rapport annuel par e-mail
+                :</label><input type="checkbox" name="form[24]" value="1" id="subscription[4]"
+                                placeholder="Rapport annuel par e-mail" class="form-control champ "
+                                data-parsley-multiple="subscription4"></div>
+        <div class="form-group "><label class="control-label" for="_subscription[5]">Guide actionnaire (E-Mail)
+                :</label><input type="checkbox" name="form[25]" value="1" id="subscription[5]"
+                                placeholder="Guide actionnaire (E-Mail)" class="form-control champ "
+                                data-parsley-multiple="subscription5"></div>
+        <div class="form-group "><label class="control-label" for="_subscription[6]">Guide actionnaire (Courriel)
+                :</label><input type="checkbox" name="form[26]" value="1" id="subscription[6]"
+                                placeholder="Guide actionnaire (Courriel)" class="form-control champ "
+                                data-parsley-multiple="subscription6"></div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary" id="submit-mylistViewSubscriptions">Confirmer</button>
+        </div>
+    </form>
+
+    {% set formulaire = '<form action="' ~ url('post_abonnements') ~ '?access_token=' ~ access_token ~ '"
+    method="post">
+    <input type="checkbox" name="form[21]" value="1" /checked ou null/>
+    <input type="checkbox" name="form[22]" value="1" /checked ou null/>
+    <input type="checkbox" name="form[23]" value="1" /checked ou null/>
+    <input type="checkbox" name="form[24]" value="1" /checked ou null/>
+    <input type="checkbox" name="form[25]" value="1" /checked ou null/>
+    <input type="checkbox" name="form[26]" value="1" /checked ou null/>
+</form>' %}
+    <pre>{{ formulaire }}</pre>
+{% endblock %}

@@ -1,0 +1,3 @@
+nt_shareholders:
+    resource: '@NicotecShareholderBundle/config/routes.yaml'
+

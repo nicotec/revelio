@@ -1,0 +1,102 @@
+<div class="col-md-7">
+    <div align="left">
+        <div class="form-inline">
+            <div class="form-group">
+                <select id="dedupe-select-value" class="form-control">
+                    <option value=""></option>
+                    <option value="1">Tout sélectionner</option>
+                    <option value="2">Tout désélectionner</option>
+                </select>
+                <select id="dedupe-type-value" class="form-control">
+                    <option value="y">Traiter</option>
+                    <option value="n">Ne pas traiter</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <button type="submit" id="dedupe-submit-elements" class="btn btn-success btn-sm">
+                    OK
+                </button>
+                |
+            </div>
+            <div class="form-group">
+                <a href="{{ path(root_prefix ~ 'movementAll', { 'type' : 'y', 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+                   type="button" class="btn btn-info btn-sm">
+                    <span class="glyphicon glyphicon-thumbs-up" aria-hidden="true"></span>
+                    {{ ar.counts.results }} à traiter
+                </a>
+                <a href="{{ path(root_prefix ~ 'movementAll', { 'type' : 'n', 'profileId' : app.request.get('profileId'), 'percentMin' : ar.percentMin } ) }}"
+                   type="button" class="btn btn-info btn-sm">
+                    <span class="glyphicon glyphicon-thumbs-down" aria-hidden="true"></span>
+                    {{ ar.counts.results }} à ne pas traiter
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="col-md-5" align="right">
+    <form name="pager" action="{{ path(app.request.get('_route'), { 'profileId' : app.request.get('profileId') } ) }}"
+          method="get" class="form-inline">
+        <div class="form-group">
+            <select class="form-control" name="percentMin">
+                {% for i in 0..100 %}
+                    <option value="{{ i }}"
+                            {% if ar.percentMin == i %}selected{% endif %}>{{ i }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group"> % min.&nbsp;&nbsp;&nbsp;</div>
+
+        <div class="form-group">
+            <select class="form-control" name="page">
+                {% for i in 1..pager.nbPages %}
+                    <option value="{{ i }}"
+                            {% if pager.currentPage == i %}selected{% endif %}>
+                        {{ i }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="form-group"> page &nbsp;&nbsp;&nbsp;</div>
+
+        <div class="form-group">
+            <select class="form-control" name="maxPerPage">
+                <option value="20" {% if pager.maxPerPage == 20 %}selected{% endif %}>20</option>
+                <option value="50" {% if pager.maxPerPage == 50 %}selected{% endif %}>50</option>
+                <option value="100" {% if pager.maxPerPage == 100 %}selected{% endif %}>100</option>
+                <option value="200" {% if pager.maxPerPage == 200 %}selected{% endif %}>200</option>
+                <option value="500" {% if pager.maxPerPage == 500 %}selected{% endif %}>500</option>
+                <option value="1000" {% if pager.maxPerPage == 1000 %}selected{% endif %}>1000</option>
+            </select>
+        </div>
+
+        <div class="form-group"> résultats &nbsp;&nbsp;&nbsp;</div>
+
+        <div class="form-group">
+            <button type="submit" name="pager" class="btn btn-success btn-sm" onclick="">Ok</button>
+        </div>
+    </form>
+</div>
+
+<hr>
+
+{% if pager.nbResults > 0 %}
+    <form id="dedupe-form-elements"
+          action="{{ path(root_prefix ~ 'movement', { 'profileId' : app.request.get('profileId') } ) }}"
+          method="post">
+        <input type="hidden" name="type" id="dedupe-type" value="y">
+        <input type="hidden" name="percentMin" value="{{ ar.percentMin }}">
+        <input type="hidden" name="page" value="{{ app.request.get('page') }}">
+
+        <div class="row">
+            <div class="col-md-12">
+            {% for response in pager %}
+                {% include modelNameTwig with { 'response' : response } only %}
+            {% endfor %}
+            </div>
+        </div>
+    </form>
+{% endif %}
+

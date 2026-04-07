@@ -1,0 +1,8 @@
+ntmb:
+    context:
+        from: 'From'
+        to: 'To'
+        submit_date: 'Date'
+        subject: 'Subject'
+        male_pronoun: 'a'
+        wrote: 'wrote'

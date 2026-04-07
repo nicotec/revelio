@@ -1,0 +1,27 @@
+<div class="row">
+    <div class="col-md-12">
+        {% for compteId, compte in report %}
+            {% if compte['success'] is defined %}
+                {% if compte['success'] %}
+                    <div class="alert alert-success" role="alert">
+                        <b>{{ compte['email'] }}</b>
+                        <span class="badge">{{ compte['count']|default('0') }}</span>
+                        email(s)
+                        (
+                        <span class="badge">{{ compte['nbMailSpam'] }}</span> spam(s)
+                        <span class="badge">{{ compte['nbMailError'] }}</span> error(s)
+                        )
+                    </div>
+                {% else %}
+                    <div class="alert alert-warning" role="alert">
+                        <b>{{ compte['email'] }}</b> {{ compte['message'] }}
+                    </div>
+                {% endif %}
+            {% else %}
+                <div class="alert alert-danger" role="alert">
+                   Erreur inconnu sur <b>{{ compte['email'] }}</b>
+                </div>
+            {% endif %}
+        {% endfor %}
+    </div>
+</div>

@@ -1,0 +1,7 @@
+nt_geo:
+    success: 'success'
+    address_is_not_ok: 'Incorrect address by the service'
+    address_is_not_ok_but: 'Incorrect but localizable address (imprecise)'
+    address_is_incomplete: 'Incomplete address'
+    address_quota_exceeded: 'Too much demand on the location service'
+    address_quota_memory: 'Location service disabled'

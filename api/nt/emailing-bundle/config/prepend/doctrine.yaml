@@ -1,0 +1,9 @@
+doctrine:
+    orm:
+        mappings:
+            NicotecEmailingBundle:
+                is_bundle: true
+                type: 'attribute'
+                dir: '/src/Entity'
+                prefix: 'Nicotec\EmailingBundle\Entity'
+                alias: 'NicotecEmailingBundle'

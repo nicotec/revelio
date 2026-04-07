@@ -1,0 +1,25 @@
+<div class="row">
+        {% if ms.fetchmail.subject %}
+            <h4>
+                <span class="label" style="background: {{ ms.fetchmail.fetchmailAccount.color|default('#cccccc')}}">
+                    <span class="glyphicon glyphicon-inbox" aria-hidden="true"></span> {{ ms.fetchmail.fetchmailAccount.email }}
+                </span>
+                <br>
+                <br>
+                {{ ms.fetchmail.subject }}
+            </h4>
+        {% endif %}
+
+        <span style="color: #999999">De </span>
+        <b style="color: #000000">{{ ms.fetchmail.fromaddress }}</b>
+
+        <span style="color: #999999">le</span>
+        <b style="color: #000000">
+            {% if ms.fetchmail.date|date('Ymd') == 'now'|date('Ymd') %}
+                {{ ms.fetchmail.date|format_datetime('none', 'short') }}
+            {% else %}
+                {{ ms.fetchmail.date|format_datetime('medium', 'none')|slice(0, -5) }}
+            {% endif %}
+        </b>
+</div>
+

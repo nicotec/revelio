@@ -1,0 +1,11 @@
+#services:
+#    JoliCode\Elastically\Client:
+#        arguments:
+#            $config:
+#                host: '%env(ELASTICSEARCH_HOST)%'
+#                elastically_mappings_directory: '%kernel.project_dir%/src/Nicotec/EmailingBundle/Resources/config/mappings'
+#                elastically_index_class_mapping:
+#                    campaign: Nicotec\EmailingBundle\Model\Campaign
+#                elastically_serializer: '@serializer'
+#                elastically_bulk_size: 100
+##            $logger: '@logger'

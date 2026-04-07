@@ -1,0 +1,5 @@
+nicotec_dedupe:
+    calculation: 'Nicotec\DedupeBundle\Calculation\Method\Indexed'
+    mappings:
+        src: 'App'
+

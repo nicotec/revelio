@@ -1,0 +1,5 @@
+nt-em-bundle:
+    resource: "../src/Controller"
+    prefix: "/api"
+    name_prefix: "api_ntem_"
+    type: "annotation"

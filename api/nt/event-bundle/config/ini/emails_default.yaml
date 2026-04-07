@@ -1,0 +1,63 @@
+fr:
+
+    user_registration:
+        subject: "Inscription au club"
+        html: "{{firsname}} {{lastname}}
+<br>
+<br>Votre inscription au club à été enregistrée"
+
+    user_justificatory:
+        subject: "Demande de pièces justificatifs pour l'inscription au club"
+        html: "{{firsname}} {{lastname}}
+<br>
+<br>Votre inscription au club à été enregistrée"
+
+    user_validation:
+        subject: "Inscription validée au club"
+        html: ""
+
+    user_event_preregistration:
+        subject: "Pré-inscription à un événement"
+        html: ""
+
+    user_event_registration:
+        subject: "Inscription à un événement"
+        html: ""
+
+    user_event_validation:
+        subject: "Inscription validée à un événement"
+        html: "user_event_validation"
+
+    user_event_refuse:
+        subject: "Inscription refusée à un événement"
+        html: "user_event_validation"
+
+    user_event_confirmation:
+        subject: "Confirmation à un événement"
+        html: ""
+
+    user_event_withdraw:
+        subject: "Désistement à un événement"
+        html: ""
+
+    user_password_reminder:
+        subject: "Rappel de mot de passe du club"
+        html: ""
+
+    admin_user_registration:
+        subject: "Nouvelle demande d'inscription au club"
+        html: ""
+
+    admin_event_registration_start:
+        subject: "100% d'inscriptions à un événement"
+        html: ""
+
+    admin_event_registration_and:
+        subject: "Les inscriptions à un événement sont ouvertes"
+        html: ""
+
+    admin_event_registration_full:
+        subject: "Les inscriptions à un événement sont fermées"
+        html: ""
+
+

@@ -1,0 +1,36 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    <h1>Actionnaire</h1>
+
+    <hr>
+
+    <h2>Exemple des formulaires</h2>
+
+    <h3>> New</h3>
+
+    <p>
+        Lien vers le formulaire nouveau actionnaire:
+
+        <a href="{{ path('api.club.actionnaire.new') }}" target="_blank">
+            {{ url('api.club.actionnaire.new') }}
+        </a>
+    </p>
+
+    <h3>> Edit</h3>
+
+    <p>
+        Lien vers le formulaire d'édition d'un actionnaire existant:
+
+        <a href="{{ path('api.club.actionnaire.edit') }}" target="_blank">
+            {{ url('api.club.actionnaire.edit') }}
+        </a>
+
+    <div class="alert alert-info" role="alert">
+        Il faut ajouter la variable <code>access_token</code> à l'url d'action (ou en hidden dans le formulaire)
+    </div>
+    </p>
+
+    <br>
+
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends api_layout ~ '/_include:layout.html.twig' %}
+
+{% block nav_left %}
+    {% include api_layout ~ '/_include/_nav:left_admin.html.twig' %}
+{% endblock %}
+
+{% block body %}
+    <h1 class="page-header">Accueil des API</h1>
+
+    <h2>Listes</h2>
+    <ul>
+        <li>Api des clubs générales</li>
+        {#<li>Api du e-club d'Engie</li>#}
+    </ul>
+{% endblock %}

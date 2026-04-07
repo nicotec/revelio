@@ -1,0 +1,33 @@
+{
+    "name": "nicotec/shareholder-bundle",
+    "type": "symfony-bundle",
+    "description": "crud",
+    "license": "proprietary",
+    "keywords": [
+        "crud"
+    ],
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "ramsey/uuid-doctrine": "^1.8",
+        "symfony/translation": "7.*"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\ShareholderBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\ShareholderBundle\\Tests\\": "tests/"
+        }
+    }
+}

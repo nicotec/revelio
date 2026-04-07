@@ -1,0 +1,73 @@
+{% extends '@App/Security/layout_secu.html.twig' %}
+
+{% block body %}
+    <div class="back_login">
+        <div>
+            <div class="form-signin">
+
+                <form method="post"
+                      id="login"
+                      class="form-horizontal"
+                      autocomplete="off"
+                >
+                    <div class="modal-header">
+                        <a href="{{ path('admin.login') }}" class="close">&times;</a>
+                        <h2 class="modal-title" id="myModalLabel">
+                            Vous avez reçut un code de validation par email/{% if tel %}sms au {{ tel }}{% endif %}
+                        </h2>
+                    </div>
+                    <div class="modal-body">
+                        {% if error %}
+                            <div class="alert alert-danger" role="alert">
+                                {{ error }}
+                                {#                                {% if error == 'expire' %}#}
+                                {#                                    Le lien a expiré, vous devez recommencer.#}
+                                {#                                {% elseif error == 'noexist' %}#}
+                                {#                                    L'utilisateur n'existe pas, vous devez recommencer.#}
+                                {#                                {% elseif error == 'desactive' %}#}
+                                {#                                    L'utilisateur est désactivé, veuillez contacter le support technique.#}
+                                {#                                {% elseif error == 'incorrect' %}#}
+                                {#                                    Le mot de passe est incorrect, il doit comporter au moins#}
+                                {#                                    {% if client_name == 'loreal' %}#}
+                                {#                                        une majuscule, un chiffre, un caratère spécial et au minimum 15 caratères.#}
+                                {#                                    {% else %}#}
+                                {#                                        une majuscule, un chiffre et au minimum 8 caratères.#}
+                                {#                                    {% endif %}#}
+                                {#                                {% endif %}#}
+                            </div>
+                        {% endif %}
+
+                        <h3>Code de validation :</h3>
+                        <input type="text"
+                               name="db_code"
+                               autocomplete="off"
+                               class="form-control" autofocus>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="submit" class="btn btn-primary">
+                            Envoyer
+                        </button>
+                        {#                        <div class="col-md-12">#}
+                        {#                            {% if isRestart %}#}
+                        {#                                <a class="btn btn-primary" href="{{ path('admin.formRecall') }}">#}
+                        {#                                    Recommencer#}
+                        {#                                </a>#}
+                        {#                            {% endif %}#}
+
+                        {#                            {% if isForm %}#}
+                        {#                            {% endif %}#}
+
+                        {#                            {% if isSuccess %}#}
+                        {#                                <a class="btn btn-primary" href="{{ path('admin.login') }}">#}
+                        {#                                    Se connecter#}
+                        {#                                </a>#}
+                        {#                            {% endif %}#}
+                        {#                        </div>#}
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+{% endblock %}

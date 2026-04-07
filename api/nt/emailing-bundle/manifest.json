@@ -1,0 +1,5 @@
+{
+  "bundles": {
+    "Nicotec\\EmailingBundle\\NicotecEmailingBundle": ["all"]
+  }
+}

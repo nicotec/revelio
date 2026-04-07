@@ -1,0 +1,76 @@
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $ntEmDbDriver: '%ntem.dbDriver%'
+            $ntEmManager: '%ntem.manager%'
+            $ntEmStorage: '%ntem.storage%'
+            $ntEmRelativeUrl: '%ntem.relativeUrl%'
+            $ntEmDomainFull: '%ntem.domainFull%'
+            $ntEmDateFormatClassify: '%ntem.dateFormatClassify%'
+            $ntEmLookupApikey: '%ntem.lookupApikey%'
+            $ntEmEmailDevSend: '%ntem.emailDevSend%'
+            $ntEmDefaults: '%ntem_defaults%'
+            
+            $elasticsearchHost: '%env(ELASTICSEARCH_HOST)%' #@todo à finir
+
+    Nicotec\EmailingBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Elasticsearch,EmailMarketing,Entity,EventListener,Migrations,Repository,Tests,Util}'
+
+    Nicotec\EmailingBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: [ 'controller.service_arguments' ]
+
+    Nicotec\EmailingBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: [ 'doctrine.repository_service' ]
+
+    Twig\Extra\Intl\IntlExtension: ~
+
+
+
+
+    Nicotec\EmailingBundle\Serializer\EmailingNormalizer:
+        decorates: 'api_platform.jsonld.normalizer.item'
+    
+    #    Nicotec\EmailingBundle\Serializer\EmailingNormalizer:
+    #        decorates: api_platform.hydra.normalizer.collection_filters
+    #        tags:
+    #            - { name: serializer.normalizer, priority: 200 }
+
+
+    #@todo à tester !
+    Nicotec\EmailingBundle\State\CampaignLangProcessor:
+        bind:
+            $decorated: 'ApiPlatform\Doctrine\Common\State\PersistProcessor'
+
+
+    #@todo ??? utile car service auto normalement
+    #    Nicotec\EmailingBundle\Serializer\CampaignNormalizer:
+    #        decorates: 'api_platform.jsonld.normalizer.item'
+    
+    
+    
+    
+    
+    
+    #<<<@deprecated : use Event ApiPlatform
+    #todo https://api-platform.com/docs/core/data-persisters/#creating-a-custom-data-persister
+    #    Nicotec\EmailingBundle\EventListener\CampaignEvent:
+    #        tags:
+    #            - { name: 'doctrine.orm.entity_listener', event: 'postPersist', entity: 'Nicotec\EmailingBundle\Entity\Campaign', lazy: true }
+    #            - { name: 'doctrine.orm.entity_listener', event: 'postUpdate', entity: 'Nicotec\EmailingBundle\Entity\Campaign', lazy: true }
+    #            - { name: 'doctrine.orm.entity_listener', event: 'postRemove', entity: 'Nicotec\EmailingBundle\Entity\Campaign', lazy: true }
+    #
+    #    Nicotec\EmailingBundle\EventListener\CampaignLangEvent:
+    #        tags:
+    #            #            - { name: 'doctrine.orm.entity_listener', event: 'postPersist', entity: 'Nicotec\EmailingBundle\Entity\CampaignLang', lazy: true }
+    #            #            - { name: 'doctrine.orm.entity_listener', event: 'postUpdate', entity: 'Nicotec\EmailingBundle\Entity\CampaignLang', lazy: true }
+    #            - { name: 'doctrine.orm.entity_listener', event: 'postRemove', entity: 'Nicotec\EmailingBundle\Entity\CampaignLang', lazy: true }
+    #>>>
+
+
+
+

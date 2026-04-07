@@ -1,0 +1,318 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    <h1>Gestion inscription</h1>
+
+    Explique les différents statuts d'inscription d'un utilisateur à un événement.
+
+    <div class="alert alert-info" role="alert">
+        Utiliser dans les services:
+        <ul>
+            <li>Tous les événements: <code>{{ url('get_events') }}</code></li>
+            <li>Un événement: <code>{{ url('get_event', { id: 10} ) }}</code></li>
+        </ul>
+    </div>
+
+    <hr>
+
+    <h2>Gestion des inscriptions d'un utilisateur à un événement</h2>
+
+    <h3>Avec un exemple dans l'api</h3>
+
+    Si un utilisateur est inscrit à un événement, des informations supplémentaires sont envoyées sous cette forme :
+
+    <h4>Si is_preinscription: true</h4>
+    <pre>
+    "user_inscription": {
+        <b style="color: #cc0000">"is_preinscription": true,</b>
+        "is_already_register_on_event": true
+        "statut_code": "ENATTENTE",
+        "statut_conf_code": "NULL",
+        "statut_after_code": "NULL",
+        "is_en_attente": true,
+        "is_valider": false,
+        "is_refuser": false,
+        "is_confirmer": false,
+        "is_possible_confirmer": false,
+        "is_desister": false,
+        "is_possible_desister": false,
+        "is_participer": false,
+        "is_non_present": false,
+        "id": 14525,
+        "nbr_personne": 1,
+        "accompagnant": null,
+        "statut": "2",
+        "statut_conf": "0",
+        "statut_after": "0",
+      }
+    </pre>
+
+    <h4>Si is_preinscription: false</h4>
+    <pre>
+    "user_inscription": {
+        <b style="color: #cc0000">"is_preinscription": false,</b>
+        "is_already_register_on_event": false
+      }
+    </pre>
+
+    <br>
+
+    <h2>Les pages</h2>
+
+    <h3>Page: Gestion de l'état de l'inscription d'un utilisateur</h3>
+
+    <p>La page avec la liste des événements auxquels l'utilisateur est inscrit</p>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/events_user.png') }}" class="img-thumbnail">
+    </div>
+
+    <br>
+
+    <p>
+        Colonne: <b>Statut de la demande</b>
+    </p>
+    <pre>
+    <b>-- for event in events --</b>
+        <b>-- if user_inscription.is_en_attente --</b>
+            En attente
+        <b>-- elseif user_inscription.is_valider --</b>
+            <b>-- if user_inscription.is_desister --</b>
+                Désister
+            <b>-- elseif user_inscription.is_confirmer --</b>
+                Confirmer
+            <b>-- elseif user_inscription.is_possible_confirmer --</b>
+                Présence à confirmer
+            <b>-- else --</b>
+                Valider
+            <b>-- endif --</b>
+        <b>-- elseif user_inscription.is_refuser --</b>
+            Refuser
+        <b>-- else --</b>
+            Pré-inscription prise en compte
+        <b>-- endif --</b>
+    <b>-- endif --</b>
+    </pre>
+
+    <p>
+        Colonne: <b>Action</b>
+    </p>
+    <pre>
+    <b>-- for event in events --</b>
+        <b>-- if user_inscription.is_possible_confirmer --</b>
+            <b style="color: #cc0000;">(action) Bouton de confirmation de votre présence à cet évenement</b>
+        <b>-- endif --</b>
+        <b>-- if user_inscription.is_possible_desister --</b>
+            <b style="color: #cc0000;">(action) Bouton de désistement de votre présence à cet évenement</b>
+        <b>-- endif --</b>
+    <b>-- endif --</b>
+    </pre>
+
+    <br>
+
+    <h3>Page: visualisation d'un événement</h3>
+
+    <p>
+        Conditions des statuts d'inscription d'un utilisateur dans la fiche d'un événement.
+    </p>
+
+    <p>
+
+    </p>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/event_id.png') }}" class="img-thumbnail">
+    </div>
+
+    <br>
+
+    <pre>
+    <b>-- if event.is_deprecated --</b>
+        Evénement passé
+    <b>-- elseif user_inscription.is_already_register_on_event --</b>
+        Vous êtes déjà inscrit à une autre date de cet événement
+    <b>-- else --</b>
+        <b>-- if user_inscription.is_preinscription --</b>
+            <b>-- if user_inscription.is_en_attente --</b>
+                En attente
+            <b>-- elseif user_inscription.is_refuser --</b>
+                Malheureusement, vous ne pouvez participer à cet événement
+            <b>-- elseif user_inscription.is_confirmer --</b>
+                Vous avez confirmé votre présence à cet événement
+            <b>-- elseif user_inscription.is_desister --</b>
+                Vous vous êtes desisté de cet évenement
+            <b>-- else --</b>
+                Pré-inscrit
+            <b>-- endif --</b>
+
+            <b>-- if user_inscription.is_possible_confirmer --</b>
+                <b style="color: #cc0000;">(action) Bouton de confirmation de votre présence à cet évenement</b>
+            <b>-- endif --</b>
+            <b>-- if user_inscription.is_possible_desister --</b>
+                <b style="color: #cc0000;">(action) Bouton de désistement de votre présence à cet évenement</b>
+            <b>-- endif --</b>
+        <b>-- elseif event.is_possible_period_inscription --</b>
+            <b>-- if event.is_period_inscription_en_attente --</b>
+                Pré-inscriptions à venir
+            <b>-- elseif event.is_period_inscription --</b>
+                <b style="color: #cc0000;">(action) formulaire d'inscription <i>(voir ci-dessous)</i></b>
+            <b>-- else --</b>
+                Fin des inscriptions
+            <b>-- endif --</b>
+        <b>-- else --</b>
+            Evénément sans inscription
+        <b>-- endif --</b>
+    <b>-- endif --</b>
+    </pre>
+
+    <div class="panel panel-default" style="width: 50%">
+        <div class="panel-heading">Page avec le formulaire</div>
+        <div class="panel-body">
+            Vous viendrez : <select required="required" name="accompagnant">
+                <option value="" selected="selected">Selectionnez</option>
+                <option value="0">Seul</option>
+                <option value="1">Accompagné</option>
+            </select>
+            <br>Accompagnant : <input type="text" name="accName">
+            <hr>
+            <input type="submit" class="btn btn-success" value="Se pré-inscrire">
+        </div>
+    </div>
+
+    <br>
+
+
+    <h3>Page: liste des événements</h3>
+
+    <div align="center">
+        <img src="{{ asset('assets/api/images/event_all.png') }}" class="img-thumbnail">
+    </div>
+
+    <br>
+
+    <pre>
+        <b>-- if event.is_deprecated --</b>
+            Evénément terminé
+        <b>-- else --</b>
+            <b>-- if user_inscription.is_preinscription --</b>
+                <b>-- if user_inscription.is_en_attente --</b>
+                    En attente
+                <b>-- elseif user_inscription.is_valider --</b>
+                    <b>-- if user_inscription.is_desister --</b>
+                        Désisté
+                    <b>-- elseif user_inscription.is_confirmer --</b>
+                        Confirmé
+                    <b>-- elseif user_inscription.is_possible_confirmer --</b>
+                        Présence à confirmer
+                    <b>-- else --</b>
+                        Valider
+                    <b>-- endif --</b>
+                <b>-- elseif user_inscription.is_refuser --</b>
+                    Refusé
+                <b>-- else --</b>
+                    Pré-inscrit
+                <b>-- endif --</b>
+            <b>-- endif --</b>
+
+            <b>-- if event.is_possible_period_inscription --</b>
+                <b>-- if event.is_period_inscription_en_attente --</b>
+                    Pré-inscription du <b>-- event.date_inscription_start --</b> au <b>-- event.date_inscription_end --</b>
+                <b>-- elseif event.is_period_inscription --</b>
+                    Pré-inscription en cours jusqu'au <b>-- event.date_inscription_end --</b>
+                <b>-- else --</b>
+                    Pré-inscription cloturée
+                <b>-- endif --</b>
+            <b>-- else --</b>
+                Evenement sans inscription
+            <b>-- endif --</b>
+        <b>-- endif --</b>
+    </pre>
+    <br>
+
+    <h2>Explication des variables statuts si besoin de custom</h2>
+
+    <p>Gérer les statuts avec les 3 variables <b>statut</b></p>
+
+    <p>
+        Les data <code>statut_code</code> <code>statut_conf_code</code> <code>statut_after_code</code>
+        sont juste à titre informatif afin de savoir à quoi correspond leur valeur
+    </p>
+
+    <table class="table table-bordered">
+        <tr class="active">
+            <th>Text</th>
+            <th>Valeur</th>
+            <th>Description</th>
+        </tr>
+        <tr>
+            <th colspan="10" class="warning">
+                DATA <code>statut</code> / <code>statut_code</code>
+                <br>Le client donne un statut à l'utilisateur après son inscription
+            </th>
+        </tr>
+        <tr>
+            <td>NULL</td>
+            <td>0</td>
+            <td>Non renseigné</td>
+        </tr>
+        <tr>
+            <td>VALIDER</td>
+            <td>1</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>ENATTENTE</td>
+            <td>2</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <td>REFUSER</td>
+            <td>3</td>
+            <td>-</td>
+        </tr>
+        <tr>
+            <th colspan="10" class="warning">
+                DATA <code>statut_conf</code> / <code>statut_conf_code</code>
+                <br>L'utilisateur peut confirmer ou refuser uniquement
+                si sont <code>statut</code> à comme valeur <code>1 (VALIDER)</code>
+            </th>
+        </tr>
+        <tr>
+            <td>NULL</td>
+            <td>0</td>
+            <td>Non renseigné</td>
+        </tr>
+        <tr>
+            <td>CONFIRMER</td>
+            <td>1</td>
+            <td>Inscription validé par l'utilisateur après avoir été mis en statut VALIDER par le client</td>
+        </tr>
+        <tr>
+            <td>DESISTER</td>
+            <td>2</td>
+            <td>Désistement de l'utilisateur après avoir été mis en statut VALIDER par le client</td>
+        </tr>
+        <tr>
+            <th colspan="10" class="warning">
+                DATA <code>statut_after</code> / <code>statut_after_code</code>
+                <br>Indique si l'utilisateur inscrit a participé ou non à un événement passé
+            </th>
+        </tr>
+        <tr>
+            <td>NULL</td>
+            <td>0</td>
+            <td>Non renseigné</td>
+        </tr>
+        <tr>
+            <td>PARTICIPER</td>
+            <td>1</td>
+            <td>Indique si l'utilisateur est venu (statut VALIDER par le client)</td>
+        </tr>
+        <tr>
+            <td>NONPRESENT</td>
+            <td>2</td>
+            <td>Indique si l'utilisateur à été absent (statut VALIDER par le client)</td>
+        </tr>
+    </table>
+
+{% endblock %}

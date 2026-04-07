@@ -1,0 +1,8 @@
+<b>{{ ar.counts.results }}</b> resultats à {{ ar.percentMin }}% ({{ pager.nbResults }} uniques)
+en <b>{{ (ar.profile.timeResult/1000)|number_format(0) }} s.</b> /
+memoire <b>{{ (ar.profile.memoryUsage/1024/1024)|number_format(0) }} Mo</b>
+<br>
+{{ ar.counts.isOk }} à traiter / {{ ar.counts.isNotOk }} à ne pas traiter / {{ ar.counts.noDealings }} à
+définir (total {{ ar.counts.total }})
+<br>
+<br>

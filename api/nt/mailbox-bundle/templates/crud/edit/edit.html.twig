@@ -1,0 +1,251 @@
+<script src="{{ asset('vendors/tinymce/tinymce.min.js') }}"></script>
+<script src="{{ asset('vendors/tinymce/jquery.tinymce.min.js') }}"></script>
+<script src="{{ asset('assets/js/balNew.js') }}"></script>
+
+<div class="navbar_apercu">
+
+    <form id="formNewMail" data-url="{{ path('mailbox.sendmail', { 'id' : ms.fetchmail.id } ) }}">
+        <div class="row">
+            <div class="col-md-9" style="padding-bottom: 5px;">
+                <span style="color: #cccccc; display: inline-block;width: 35px">A: {{ ms.fetchmail.id }}</span>
+
+                <select id="m_destinataire" name="toAddress[]" class="form-control" multiple="" tabindex="-1" style="width: 94%;display: none;">
+                    {% for email,listeEmail in listeEmailTos %}
+                        <option value="{{ email }}" {% if listeEmail['isSelected'] %}selected="selected" data-select2-tag="true"{% endif %}>{{ listeEmail['value'] }}</option>
+                    {% endfor %}
+                </select>
+                {#<span class="select2 select2-container select2-container--default select2-container--below" dir="ltr" style="width: 360px;">
+                    <span class="selection">
+                        <span class="select2-selection select2-selection--multiple" role="combobox" aria-autocomplete="list" aria-haspopup="true" aria-expanded="false" tabindex="0">
+                            <ul class="select2-selection__rendered">
+                                <li class="select2-selection__choice" title="purple"><span class="select2-selection__choice__remove" role="presentation">×</span>purple</li>
+                                <li class="select2-selection__choice" title="hvgjghjhf"><span class="select2-selection__choice__remove" role="presentation">×</span>hvgjghjhf</li>
+                                <li class="select2-search select2-search--inline"><input class="select2-search__field" type="search" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" placeholder="" style="width: 7.5em;"></li>
+                            </ul>
+                        </span>
+                    </span>
+                    <span class="dropdown-wrapper" aria-hidden="true"></span>
+                </span>#}
+
+
+                {#<select id="m_destinataire" name="toAddress[]" class="form-control" style="width: 94%" multiple="multiple" style="display: none">
+                    {% for email,listeEmail in listeEmailTos %}
+                        <option value="{{ email }}" {% if listeEmail['isSelected'] %}selected="selected"{% endif %}>{{ listeEmail['value'] }}</option>
+                    {% endfor %}
+                </select>
+                <span class="select2 select2-container select2-container--default select2-container--below" dir="ltr" style="width: 360px;"><span class="selection"><span class="select2-selection select2-selection--multiple" role="combobox" aria-autocomplete="list" aria-haspopup="true" aria-expanded="false" tabindex="0"><ul class="select2-selection__rendered"><li class="select2-search select2-search--inline"><input class="select2-search__field" type="search" tabindex="-1" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" role="textbox" placeholder="" style="width: 0.75em;"></li></ul></span></span><span class="dropdown-wrapper" aria-hidden="true"></span></span>
+            #}
+            </div>
+            <div class="col-md-2">
+                <button type="button" id="m_ccc_on" class="btn btn-default">Cc/Bcc</button>
+            </div>
+        </div>
+
+        <div class="row" id="m_ccc" {% if ms.fetchmail.cc == false and ms.fetchmail.bcc == false %}style="display: none"{% endif %}>
+            <div class="col-md-12" style="padding-bottom: 5px;">
+                <span style="color: #cccccc; display: inline-block;width: 35px">Cc :</span>
+                <select id="m_cc" name="cc[]" style="width: 78%" multiple="multiple">
+                    {% for email,listeEmail in listeEmailCcs %}
+                        <option value="{{ email }}" {% if listeEmail['isSelected'] %}selected="selected"{% endif %}>{{ listeEmail['value'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-12" style="padding-bottom: 5px;">
+                <span style="color: #cccccc; display: inline-block;width: 35px">Bcc :</span>
+                <select id="m_bcc" name="bcc[]" {#value="{{ ms.fetchmail.toaddress }}"#} style="width: 78%" multiple="multiple">
+                    {% for email,listeEmail in listeEmailBccs %}
+                        <option value="{{ email }}" {% if listeEmail['isSelected'] %}selected="selected"{% endif %}>{{ listeEmail['value'] }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            {#        <div class="col-md-3">
+                            <input type="email" name="fromAdress" value="{{ app.user.email }}" id="from" class="form-control" required="required" placeholder="Expéditeur (email)">
+                        </div> #}
+            <div class="col-md-6">
+                <input type="text" name="subject" id="subject" required="required" class="form-control"
+                       placeholder="Objet du mail" value="{{ ms.fetchmail.subject }}">
+            </div>
+
+            <div class="col-md-3">
+                <select class="form-control" id="select_modele"
+                        {% if is_tranferer is defined %}disabled="disabled"{% endif %}>
+                    <option value="">--Modèle d'email--</option>
+                    {% for modelEmail in ms.modelEmails %}
+                        <option value="{{ modelEmail.corp }}">{{ modelEmail.sujet }} ({{ modelEmail.mnemonic }})</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-3">
+                <select class="form-control" id="select_reponse"
+                        {% if is_tranferer is defined %}disabled="disabled"{% endif %}>
+                    <option value="">--Modèle de réponse--</option>
+                    {% for modelReponse in ms.modelReponses %}
+                        <option value="{{ modelReponse.message }}">{{ modelReponse.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">
+                <textarea class="form-control" style="height:300px" name="corpsEmail" id="mail_bal">
+                    {{ ms.fetchmail.bodyHtml }}
+                </textarea>
+            </div>
+        </div>
+
+        <br>
+
+        <div class="row">
+            <div class="col-md-12">
+                <span id="vue_signature"></span>
+                <input type="hidden" name="signature">
+            </div>
+        </div>
+
+        {% if ms.contactTypes and credential('messagerie.type_categorie') %}
+            <div class="row">
+                <div class="col-md-12">
+                    <select class="form-control" id="contactType" name="contactType">
+                        <option value="">-- catégorie du mail --</option>
+                        {% for contactType in ms.contactTypes %}
+                            <option value="{{ contactType.id }}"{% if contactType.id == ms.fetchmail.contactTypeId %} selected{% endif %}>{{ contactType.typecontact }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <br>
+        {% endif %}
+
+        {% if ms.fetchCatEmailentrants and credential('messagerie.type_categorie') == false %}
+            <div class="row">
+                <div class="col-md-12">
+                    <select class="form-control" id="fetchCatEmailentrant" name="fetchCatEmailentrant">
+                        <option value="">** catégorie du mail **</option>
+                        {% for fetchCatEmailentrant in ms.fetchCatEmailentrants %}
+                            <option value="{{ fetchCatEmailentrant.id }}"{% if fetchCatEmailentrant.id == ms.fetchmail.fetchCatEmailentrant.id %} selected{% endif %}>{{ fetchCatEmailentrant.nom }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </div>
+
+            <br>
+        {% endif %}
+
+        <div class="row">
+            <div class="col-md-3">
+                <select class="form-control" id="select_signature"
+                        {% if is_tranferer is defined %}disabled="disabled"{% endif %}>
+                    <option value="">-- signature --</option>
+                    {# --<br> signature.signature #}
+                    {% for signature in ms.modelSignatures %}
+                        <option value="{# { signature.id } #}">{{ signature.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="col-md-3">
+                <span class="btn_flat_max btn_flat_vert" id="btnShowAttachments"
+                      url="{{ path('mailbox.showAttachments', { 'id' : ms.fetchmail.id } ) }}">
+                    <center>
+                        <i class="glyphicon glyphicon-plus"></i>
+                        <span>Liées les pièces jointes</span>
+                    </center>
+                </span>
+            </div>
+
+            <div class="col-md-3">
+                <button type="button" id="btnUploadAttachment" class="btn_flat_max btn_flat_jaune"
+                        data-url="{{ path('mailbox.attachment', { 'id' : ms.fetchmail.id } ) }}">
+                    <i class="glyphicon glyphicon-save"></i> Importer
+                </button>
+            </div>
+
+            <div class="col-md-3" id="attachmentProgressBar">
+                <div id="progress" class="progress">
+                    <div class="progress-bar progress-bar-success"></div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <button class="btn btn_flat_bleu" id="btnSaveBrouillon"
+                        data-url="{{ path('mailbox.savebrouillon', { 'id' : ms.fetchmail.id } ) }}">
+                    <i class="glyphicon glyphicon-floppy-disk"></i>
+                </button>
+                <button class="btn btn_flat_vert" type="submit">
+                    <i class="glyphicon glyphicon-send"></i> Envoyer
+                </button>
+            </div>
+
+        </div>
+
+    </form>
+
+    <br>
+
+    <div class="row">
+        <div class="col-md-12" id="listAttachments"></div>
+    </div>
+
+    <br>
+
+    {# % if mail_precedents is defined %}
+        {% for mail_precedents in mail_precedents %}
+            <div class="row">
+                <div class="col-md-12">
+                    <div style="padding:15px;border-radius:3px;border:1px solid gray">
+                        <h3>{{ mail_precedents.subject }}</h3>
+
+                        <br>
+
+                        De: <b>{{ mail_precedents.fromaddress }}</b> | le :
+                        <b>{{ mail_precedents.date|date('d-m-Y h:i') }}</b>
+
+                        <hr>
+
+                        {{ mail_precedents.bodyHtml|raw }}
+                    </div>
+                </div>
+            </div><br>
+        {% endfor %}
+    {% endif % #}
+
+    <br>
+
+</div>
+
+<script type="text/javascript">
+    $(function() {
+        //maximumSelectionLength: 2,
+
+        $('#m_ccc_on').click(function() {
+            $('#m_ccc').show();
+        });
+
+        $("#m_destinataire").select2({
+            //placeholder: "Destinataire",
+            //data: 'ezezf@ezfzef.fr'
+            tags: true
+            //tokenSeparators: [',', ' ']
+        });
+        $("#m_cc").select2({
+            //placeholder: "Destinataire copie",
+            tags: true
+            //tokenSeparators: [',', ' ']
+        });
+        $("#m_bcc").select2({
+            //placeholder: "Destinataire caché",
+            tags: true
+            //tokenSeparators: [',', ' ']
+        });
+    });
+</script>
+

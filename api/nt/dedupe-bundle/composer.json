@@ -1,0 +1,38 @@
+{
+    "name": "nicotec/dedupe-bundle",
+    "type": "symfony-bundle",
+    "description": "deduplication",
+    "license": "proprietary",
+    "keywords": [
+        "deduplication"
+    ],
+    "require": {
+        "api-platform/core": "^4.0",
+        "symfony/http-client": "7.*",
+        "symfony/filesystem": "7.*",
+        "symfony/finder": "7.*",
+        "symfony/form": "7.*",
+        "symfony/translation": "7.*",
+        "twig/intl-extra": "^v3.3.5",
+        "babdev/pagerfanta-bundle": "^4.0"
+    },
+    "require-dev": {
+        "symfony/phpunit-bridge": "7.*"
+    },
+    "authors": [
+        {
+            "name": "Nicolas Longuet",
+            "email": "nicolas.longuet@gmail.com"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Nicotec\\DedupeBundle\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Nicotec\\DedupeBundle\\Tests\\": "tests/"
+        }
+    }
+}

@@ -1,0 +1,23 @@
+parameters:
+    route_prefix: 'ntsh'
+
+services:
+    _defaults:
+        autowire: true
+        autoconfigure: true
+        bind:
+            $routePrefix: '/%route_prefix%'
+            $ntDedupeTwigParent: '%nt.dedupe.twig.twigParent%'
+
+    Nicotec\ShareholderBundle\:
+        resource: '../src/*'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Tests}'
+
+    Nicotec\ShareholderBundle\Controller\:
+        resource: '../src/Controller/*'
+        tags: ['controller.service_arguments']
+
+    Nicotec\ShareholderBundle\Repository\:
+        resource: '../src/Repository/*'
+        tags: ['doctrine.repository_service']
+

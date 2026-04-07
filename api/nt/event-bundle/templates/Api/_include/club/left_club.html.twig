@@ -1,0 +1,23 @@
+<h4>Documentation Api</h4>
+
+<hr>
+
+<ul class="nav nav-sidebar">
+    {% if client_name != 'loreal' %}
+        <li><a href="{{ path('api.club.index') }}">Index</a></li>
+        <li><a href="{{ path('api.club.language') }}">Gestion des langues</a></li>
+        <li><a href="{{ path('api.club.abonnement') }}">Gestion des abonnements</a></li>
+        <li><a href="{{ path('api.club.actionnaire') }}">Formulaire actionnaire</a></li>
+        <li><a href="{{ path('api.club.password') }}">Password</a></li>
+        <li><a href="{{ path('api.club.userInscription') }}">Inscription user/événement</a></li>
+    {% endif %}
+
+    {% if client_name == 'loreal' %}
+        <li><a href="{{ path('api.club.loreal.form') }}">Formulaire</a></li>
+    {% endif %}
+
+    <li><a href="{{ path('api.club.oauth2') }}">Oauth2</a></li>
+    <li><a href="{{ path('app.swagger_ui') }}" target="_blank">Swagger</a></li>
+</ul>
+
+<hr>

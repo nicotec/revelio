@@ -1,0 +1,9 @@
+nicotec_crm:
+    storage: '%storage%'
+    relative_url: '%relative_url%'
+    email_admin: '%email_admin%'
+
+#    bundles:
+#        Nicotec\ShareholderBundle:
+#            route_prefix: '/ntsh'
+    

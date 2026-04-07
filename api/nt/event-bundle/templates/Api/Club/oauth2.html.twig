@@ -1,0 +1,170 @@
+{% extends api_layout ~ '/_include/club:base.html.twig' %}
+
+{% block body %}
+    {% set token = 'coming soon' %}
+    <h1 class="page-header" id="oauth2">Identification par Oauth2</h1>
+
+    {#<div class="alert alert-success" role="alert">#}
+    {#Pour les test des services web, vous pouvez utiliser le token suivant non#}
+    {#périssable d'identification (valide en get ou post):#}
+    {#<br>#}
+    {#<b>**url**?access_token=<br>#}
+    {#{{ token }}</b>#}
+    {#</div>#}
+
+    <h2 class="page-header">Créer un jeton pour le client</h2>
+
+    <p>
+        Chaque client doit posséder un <b>$clientId</b> et un <b>$clientSecret</b>.
+        <br>
+        Le serveur doit d'abord identifier le client afin qu'il soit autoriser à communiquer avec l'api.
+    </p>
+
+    {#<span class="label label-info">GET</span>#}
+
+    {#<code>{{ url('get_client') }}</code>#}
+
+    {#<pre>#}
+    {#{#}
+    {#client_id: "85_avhdvazra348cw4408ggggc0s4s4ssgssw40scc0kso44k00o",#}
+    {#client_secret: "xbej2qumhm8okg0cwcccck040kogw0wsgswsggk8kc4c0cgws"#}
+    {#}</pre>#}
+
+
+    {#<div class="alert alert-danger" role="alert">#}
+    {#<del>#}
+    {#L'application nous renvoie 2 variables <b>client_id</b> et <b>client_secret</b>#}
+    {#<br>Votre application devra se souvenir indéfiniment de ces variables.#}
+    {#</del>#}
+    {#</div>#}
+
+    {#<div class="alert alert-warning" role="alert">#}
+        {#Si vide ci-dessous, Vous devez demander le $clientId et le $clientSecret directement à FDM#}
+    {#</div>#}
+
+    <div class="alert alert-success" role="alert">
+        <h3>Client: {{ client_name }}</h3>
+        $clientId
+        <input value="{{ clientId }}" class="form-control">
+        <br>
+        $clientSecret
+        <input value="{{ clientSecret }}" class="form-control">
+    </div>
+
+
+    {#<h3 class="sub-header">Inscription d'un utilisateur</h3>#}
+
+    {#<p>#}
+    {#<span class="label label-success">POST</span> <code>{{ api_domain }}/user/register</code>#}
+    {#</p>#}
+
+    {#<p>#}
+    {#Vous devez renseignez toutes les variables <i>(voir la doc dans le swagger du service)</i>#}
+    {#<br>Ne pas oublier les variables supplémentaires <b>client_id</b> et <b>client_secret</b> de votre device#}
+    {#</p>#}
+
+    {#<div class="alert alert-warning" role="alert">#}
+    {#Si valide, il vous renverra les même informations que le formulaire d'identification</li>#}
+    {#</div>#}
+
+    {#<br>#}
+
+    <h2 class="sub-header">Identification</h2>
+
+    <h3 class="sub-header">Obtenir un token pour l'accès à l'api</h3>
+
+    <span class="label label-info">GET</span>
+    <span class="label label-success">POST</span>
+    <code>{{ url('fos_oauth_server_token') }}</code>
+
+    <a href="{{ url('fos_oauth_server_token', {
+        'client_id' : clientId,
+        'client_secret' : clientSecret,
+        'grant_type' : 'client_credentials',
+    } ) }}"
+       target="_blank"
+    >(URL TEST)</a>
+    <pre>
+https://loreal-nicolas.fdmanagement.fr/app_dev.php/oauth/v2/token?client_id={{ clientId }}
+        &client_secret={{ clientSecret }}
+        &grant_type=client_credentials</pre>
+
+    <h3>
+        <span class="glyphicon glyphicon-arrow-left" aria-hidden="true" style="color: #cc0000"></span>
+        Format des retours
+    </h3>
+    <p>Si invalide:</p>
+    <pre style="background-color: #ffe1dd">
+{
+    error: "invalid_client",
+    error_description: "The client credentials are invalid"
+}</pre>
+
+    <p>Si valide:</p>
+    <pre style="background-color: #d5ffd1">
+{
+    "access_token": "*********************************"
+    "expires_in": 3600
+    "token_type": "bearer"
+    "scope": club
+    "refresh_token": "*********************************"
+}</pre>
+
+    <br>
+
+    <h3 class="sub-header">Accès avec identification d'un l'utilisateur (uniquement pour les clients avec un club actionnaire)</h3>
+
+    <span class="label label-info">GET</span>
+    <span class="label label-success">POST</span>
+    <code>{{ url('fos_oauth_server_token') }}</code>
+
+    <a href="{{ url('fos_oauth_server_token', {
+        'client_id' : clientId,
+        'client_secret' : clientSecret,
+        'grant_type' : 'password',
+        'username' : '8110978',
+        'password' : '10000000',
+    } ) }}"
+       target="_blank"
+    >(URL TEST)</a>
+
+    {#<p>#}
+        {#Avec le formulaire d'identification, il faudra renvoyer en get ou post les 5 variables dont le <b>client_id</b>#}
+        {#et le <b>client_secret</b>,#}
+        {#<br>La variable <b>grant_type</b> sera toujours égal à "password"#}
+    {#</p>#}
+
+    <h3>
+        <span class="glyphicon glyphicon-arrow-right" aria-hidden="true" style="color: #006600"></span>
+        Format d'envoi</h3>
+    <h4 class="sub-header">Identification</h4>
+
+    <pre>
+[
+    'client_id' => '{{ clientId }}',
+    'client_secret' => '{{ clientSecret }}'
+    'grant_type' => 'password'
+    'username' => 'nicolas'
+    'password' => '12345678'
+]</pre>
+
+    <h4 class="sub-header">Refresh_token</h4>
+
+    <pre>
+[
+    'client_id' => '{{ clientId }}',
+    'client_secret' => '{{ clientSecret }}'
+    'grant_type' => 'refresh_token'
+    'refresh_token' => 'xxxxxxxxxxxxxxxxxxxxxxx'
+]</pre>
+
+    <br>
+
+    <div class="alert alert-danger" role="alert">
+        Sauvegarder la variable <b>access_token</b> pendant toute la durée de session de l'utilisateur.
+    </div>
+
+    <p>Tous les appels devront contenir la variable <b>access_token</b> comme indiqué dans le swagger</p>
+
+    <br>
+{% endblock %}
