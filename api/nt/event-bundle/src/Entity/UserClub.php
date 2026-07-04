@@ -18,7 +18,7 @@ use Ramsey\Uuid\Doctrine\UuidGenerator;
 use Ramsey\Uuid\Lazy\LazyUuidFromString;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
-use Symfony\Component\Serializer\Annotation\Groups;
+use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\String\ByteString;
 
 #[ApiResource(
@@ -376,10 +376,10 @@ class UserClub implements UserInterface, PasswordAuthenticatedUserInterface
     public function getPasswordPlain(): ?string
     {
         if ($this->passwordPlain) {
-            $this->passwordPlain = substr(base64_decode($this->passwordPlain), -4, -4);
+            return base64_decode(substr($this->passwordPlain, 4, -4));
         }
 
-        return $this->passwordPlain;
+        return null;
     }
 
     public function setPasswordPlain(?string $passwordPlain): self
@@ -536,32 +536,14 @@ class UserClub implements UserInterface, PasswordAuthenticatedUserInterface
         return array_unique($roles);
     }
 
-    /**
-     * @deprecated Symfony 5.3
-     */
-    public function getSalt()
-    {
-        // TODO: Implement getSalt() method.
-    }
-
-    /**
-     * @deprecated Symfony 5.3
-     */
-    public function eraseCredentials()
-    {
-        // TODO: Implement eraseCredentials() method.
-    }
-
-    /**
-     * @deprecated Symfony 5.3
-     */
-    public function getUsername(): string
-    {
-        return (string)$this->email;
-    }
-
     public function getUserIdentifier(): string
     {
         return (string)$this->email;
     }
+
+    public function eraseCredentials(): void
+    {
+        $this->passwordPlain = null;
+    }
 }
+

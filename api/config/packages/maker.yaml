@@ -1,0 +1,7 @@
+when@local:
+    maker:
+        root_namespace: App
+
+when@dev:
+    maker:
+        root_namespace: App

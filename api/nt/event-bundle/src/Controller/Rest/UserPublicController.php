@@ -11,7 +11,8 @@ use Bo\AdminBundle\Entity\Actionnaire;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Intl\Countries;
 use Symfony\Component\Intl\Locales;
-use Symfony\Component\Routing\Annotation\Route;
+
+use Symfony\Component\Routing\Attribute\Route;
 
 /**
  * @deprecated

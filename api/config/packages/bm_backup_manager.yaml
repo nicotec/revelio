@@ -1,0 +1,73 @@
+parameters:
+    bdd.backup.dir: "/var/www/html/backup"
+    bdd.backup.user: "root"
+    bdd.backup.password: '%env(BDD_ROOT_PASSWORD)%'
+    bdd.backup.host: '%env(BDD_HOST)%'
+
+#bm_backup_manager:
+#    database:
+#        #BDD clients
+#        db_local:
+#            dsn: '%database_url%'
+#        db_backup:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.49/%database_name%'
+#        db_prod:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@178.32.180.245/%database_name%'
+#        db_preprod:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.51/%database_name%'
+#        db_prod2:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.52/%database_name%'
+#        db_valeo_prod:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@51.68.251.129/%database_name%'
+#        db_valeo_preprod:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@217.182.232.49/%database_name%'
+#
+#        #BDD edc_config
+#        db_local_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@%bdd.backup.host%/edc_config'
+#        db_backup_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.49/edc_config'
+#        db_prod_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@178.32.180.245/edc_config'
+#        db_preprod_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.51/edc_config'
+#        db_prod2_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.52/edc_config'
+#        db_valeo_prod_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@51.68.251.129/edc_config'
+#        db_valeo_preprod_edc_config:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@217.182.232.49/edc_config'
+#
+#        #BDD fd_serveur_mail
+#        db_local_fd_serveur_mail:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@%bdd.backup.host%/fd_serveur_mail'
+#        db_backup_fd_serveur_mail:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.49/fd_serveur_mail'
+#        db_prod_fd_serveur_mail:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@178.32.180.245/fd_serveur_mail'
+#        db_preprod_fd_serveur_mail:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.51/%database_name%'
+#        db_prod2_fd_serveur_mail:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@92.222.150.52/%database_name%'
+#
+#        #BDD valeo
+#        #        db_valeo_local:
+#        #            dsn: '%env(resolve:DATABASE_URL)%'
+#        #        db_valeo_preprod:
+#        #            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@217.182.232.49/%database_name%'
+#        #        db_valeo_prod_edc_config:
+#        #            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@178.32.180.245/edc_config'
+#
+#        #BDD wpfdm
+#        db_local_wpfdm:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@%bdd.backup.host%/wpfdm'
+#        db_prod_wpfdm:
+#            dsn: 'mysql://%bdd.backup.user%:%bdd.backup.password%@178.32.180.245/wpfdm'
+#
+#    storage:
+#        local:
+#            type: Local
+#            root: "%bdd.backup.dir%"
+#        local_tmp:
+#            type: Local
+#            root: "/tmp"

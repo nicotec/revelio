@@ -1,11 +1,38 @@
 api_platform:
-    title: Hello API Platform
-    version: 1.0.0
+    title: Api
+    version: 0.1
+    show_webby: false
+    path_segment_name_generator: 'App\Operation\ApiPathSegmentNameGenerator'
+    mapping:
+        paths:
+            - '%kernel.project_dir%/src/Entity'
+    doctrine:
+        enabled: true
+    patch_formats:
+        json: [ 'application/merge-patch+json' ]
+    swagger:
+        versions: [ 3 ]
+        api_keys:
+            apiKey:
+                name: Authorization
+                type: header
     # Mercure integration, remove if unwanted
-    mercure:
-        include_type: true
-    # Good defaults for REST APIs
+    mercure: ~
+    # Good cache defaults for REST APIs
     defaults:
+        pagination_enabled: true
+        pagination_client_items_per_page: true
         stateless: true
+        # Good cache defaults
         cache_headers:
-            vary: ['Content-Type', 'Authorization', 'Origin']
+            vary: [ 'Content-Type', 'Authorization', 'Origin' ]
+    collection:
+        pagination:
+            items_per_page_parameter_name: itemsPerPage
+
+    elasticsearch:
+        hosts: [ '%env(ELASTICSEARCH_HOST)%' ]
+#        mapping:
+#            Nicotec\EmailingBundle\Entity\Model\CampaignEl:
+#                index: campaign_el
+##                type: _doc

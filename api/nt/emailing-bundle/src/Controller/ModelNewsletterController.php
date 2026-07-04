@@ -7,7 +7,7 @@ use Nicotec\EmailingBundle\Entity\ModelNewsletter;
 use Nicotec\EmailingBundle\Entity\ModelNewsletterLang;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntem-model-newsletters', name: 'model_newsletters_')]
 class ModelNewsletterController extends AbstractController

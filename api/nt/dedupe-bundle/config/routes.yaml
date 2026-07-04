@@ -1,7 +1,7 @@
 nt-dedupe-bundle-html:
     resource: "../src/Controller/Html/"
     prefix: "/ntde"
-    type: "annotation"
+    type: "attribute"
 
 #nt-dedupe-bundle:
 #    resource: "../src/Controller/"

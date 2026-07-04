@@ -1,0 +1,11 @@
+when@prod:
+    parameters:
+        domain_full: '%cn%-api.%domain%'
+
+when@local:
+    parameters:
+        domain_full: '%cn%-api-local.%domain%'
+
+when@dev:
+    parameters:
+        domain_full: '%cn%-api-dev.%domain%'

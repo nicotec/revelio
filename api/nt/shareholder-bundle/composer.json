@@ -14,7 +14,7 @@
     ],
     "require": {
         "api-platform/core": "^4.0",
-        "ramsey/uuid-doctrine": "^1.8",
+        "ramsey/uuid-doctrine": "^2.1",
         "symfony/translation": "7.*"
     },
     "require-dev": {

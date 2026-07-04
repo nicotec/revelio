@@ -40,21 +40,12 @@ class MailboxManager extends ObjectManagerDecorator
         return new $class;
     }
 
-    /**
-     * @param string $className
-     * @return ObjectRepository|EntityRepository
-     */
-    public function getRepository($className)
+    public function getRepository($className): ObjectRepository
     {
         return parent::getRepository($this->getModelName($className));
     }
 
-    /**
-     * @param string $className
-     * @param mixed $id
-     * @return object|null
-     */
-    public function find($className, $id)
+    public function find($className, $id): ?object
     {
         return parent::find($this->getModelName($className), $id);
     }

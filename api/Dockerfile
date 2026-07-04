@@ -24,7 +24,24 @@ RUN apt-get update && apt-get install --no-install-recommends -y \
 	file \
 	gettext \
 	git \
-	&& rm -rf /var/lib/apt/lists/*
+	# mariadb-client \
+	zip \
+	unzip \
+	nano \
+	wget gpg \
+	# rsync openssh-client sshpass \
+	# rsyslog supervisor \
+	# zlib1g-dev libicu-dev g++ \
+	# libjpeg62-turbo-dev \
+	# libzip-dev \
+	# libpng-dev \
+	# libwebp-dev \
+	# libfreetype6-dev \
+	# libxml2-dev \
+	python3 pip \
+	# libc-client-dev libkrb5-dev \
+	# clamav clamav-daemon inotify-tools dos2unix \
+;
 
 # https://getcomposer.org/doc/03-cli.md#composer-allow-superuser
 ENV COMPOSER_ALLOW_SUPERUSER=1
@@ -34,8 +51,11 @@ ENV PHP_INI_SCAN_DIR=":$PHP_INI_DIR/app.conf.d"
 RUN set -eux; \
 	install-php-extensions \
 		@composer \
+		amqp \
 		apcu \
+    	imap \
 		intl \
+    	gd \
 		opcache \
 		zip \
 		pcntl \
@@ -47,6 +67,35 @@ RUN set -eux; \
 RUN set -eux; \
 	install-php-extensions pdo_pgsql
 ###< doctrine/doctrine-bundle ###
+
+COPY --link docker/php/browscap/lite_php_browscap.ini $PHP_INI_DIR/browscap.ini
+
+###> selenium ###
+# Dépendances système
+RUN apt-get update && apt-get install -y \
+    wget curl gnupg unzip \
+    libglib2.0-0 libnss3 libx11-6 libxcb1 \
+    libxcomposite1 libxcursor1 libxdamage1 libxext6 \
+    libxfixes3 libxi6 libxtst6 libatk1.0-0 \
+    libatk-bridge2.0-0 libcups2 libgbm1 \
+    && rm -rf /var/lib/apt/lists/*
+	
+# Ajout du dépôt Google Chrome (ta méthode, correcte)
+RUN wget -qO - https://dl.google.com/linux/linux_signing_key.pub \
+    | gpg --dearmor -o /usr/share/keyrings/googlechrome-linux-keyring.gpg
+RUN echo "deb [arch=amd64 signed-by=/usr/share/keyrings/googlechrome-linux-keyring.gpg] http://dl.google.com/linux/chrome/deb/ stable main" \
+    | tee /etc/apt/sources.list.d/google-chrome.list
+RUN apt-get update && apt-get install -y google-chrome-stable \
+    && rm -rf /var/lib/apt/lists/*
+
+# Python packages
+# RUN pip install selenium webdriver-manager
+###< selenium ###
+
+RUN mkdir -p /etc/supervisor/conf.d/
+COPY --link docker/php/supervisord/supervisord.conf /etc/supervisor/conf.d/supervisord.conf
+RUN mkdir -p /var/log/supervisor
+# CMD /usr/bin/supervisord -c /etc/supervisor/conf.d/supervisord.conf
 ###< recipes ###
 
 COPY --link frankenphp/conf.d/10-app.ini $PHP_INI_DIR/app.conf.d/

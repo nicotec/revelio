@@ -32,4 +32,6 @@ services:
 
     Nicotec\EventBundle\Serializer\EventNormalizer:
         decorates: 'api_platform.jsonld.normalizer.item'
+        arguments:
+            $decorated: '@Nicotec\EventBundle\Serializer\EventNormalizer.inner'
 

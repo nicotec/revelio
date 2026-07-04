@@ -13,7 +13,7 @@ use Nicotec\EmailingBundle\Util\QueryStatistical;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntem-campaigns/stat', name: 'campaigns_stat_')]
 class CampaignStatController extends AbstractController

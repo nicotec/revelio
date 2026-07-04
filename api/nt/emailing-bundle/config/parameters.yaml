@@ -1,11 +1,9 @@
 parameters:
     ntem_defaults:
         providers:
-            google: [ 'gmail' ],
-            microsoft: [ 'hotmail', 'live', 'microsoft', 'outlook' ],
-            yahoo: [ 'yahoo' ],
-            apple: [ 'icloud' ],
-            orange: [ 'orange', 'wanadoo' ],
-            free: [ 'free' ],
-    
-        
+            google: [ "gmail" ]
+            microsoft: [ "hotmail", "live", "microsoft", "outlook" ]
+            yahoo: [ "yahoo" ]
+            apple: [ "icloud" ]
+            orange: [ "orange", "wanadoo" ]
+            free: [ "free" ]

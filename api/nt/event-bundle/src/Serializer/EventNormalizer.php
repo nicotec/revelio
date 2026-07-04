@@ -12,19 +12,24 @@ use Symfony\Component\Serializer\SerializerInterface;
 
 final class EventNormalizer implements NormalizerInterface, DenormalizerInterface, SerializerAwareInterface
 {
-    public function __construct(private NormalizerInterface $decorated,
+    public function __construct(private NormalizerInterface&DenormalizerInterface $decorated,
                                 private EventRepository     $eventRepository,
                                 private Directory           $directory,
     )
     {
     }
 
-    public function supportsNormalization($data, $format = null): bool
+    public function getSupportedTypes(?string $format): array
     {
-        return $this->decorated->supportsNormalization($data, $format);
+        return $this->decorated->getSupportedTypes($format);
     }
 
-    public function normalize($object, $format = null, array $context = [])
+    public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool
+    {
+        return $this->decorated->supportsNormalization($data, $format, $context);
+    }
+
+    public function normalize(mixed $object, ?string $format = null, array $context = []): array|string|int|float|bool|\ArrayObject|null
     {
         if ($object instanceof Event) {
             $data = $this->decorated->normalize($object, $format, $context);
@@ -35,17 +40,17 @@ final class EventNormalizer implements NormalizerInterface, DenormalizerInterfac
         return $this->decorated->normalize($object, $format, $context);
     }
 
-    public function supportsDenormalization($data, $type, $format = null): bool
+    public function supportsDenormalization(mixed $data, string $type, ?string $format = null, array $context = []): bool
     {
-        return $this->decorated->supportsDenormalization($data, $type, $format);
+        return $this->decorated->supportsDenormalization($data, $type, $format, $context);
     }
 
-    public function denormalize($data, string $type, string $format = null, array $context = [])
+    public function denormalize(mixed $data, string $type, ?string $format = null, array $context = []): mixed
     {
         return $this->decorated->denormalize($data, $type, $format, $context);
     }
 
-    public function setSerializer(SerializerInterface $serializer)
+    public function setSerializer(SerializerInterface $serializer): void
     {
         if ($this->decorated instanceof SerializerAwareInterface) {
             $this->decorated->setSerializer($serializer);

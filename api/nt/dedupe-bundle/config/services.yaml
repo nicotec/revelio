@@ -15,7 +15,7 @@ services:
 
     Nicotec\DedupeBundle\:
         resource: '../src/*'
-        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Tests}'
+        exclude: '../src/{Controller,DependencyInjection,Entity,Migrations,Repository,Tests,Util}'
 
     Nicotec\DedupeBundle\Controller\:
         resource: '../src/Controller/*'

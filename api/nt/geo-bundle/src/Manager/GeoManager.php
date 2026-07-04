@@ -5,6 +5,7 @@ namespace Nicotec\GeoBundle\Manager;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\ORM\Mapping\ClassMetadata;
 use Doctrine\Persistence\ObjectManagerDecorator;
+use Doctrine\Persistence\ObjectRepository;
 
 /**
  * @deprecated
@@ -45,12 +46,12 @@ class GeoManager extends ObjectManagerDecorator
         return new $class;
     }
 
-    public function getRepository($className)
+    public function getRepository($className): ObjectRepository
     {
         return parent::getRepository($this->getModelName($className));
     }
 
-    public function find($className, $id)
+    public function find($className, $id): ?object
     {
         return parent::find($this->getModelName($className), $id);
     }

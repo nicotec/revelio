@@ -1,29 +1,63 @@
 security:
-    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    # https://symfony.com/doc/current/security.html#c-hashing-passwords
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+        App\Entity\User:
+            algorithm: auto
+        Nicotec\EventBundle\Entity\UserClub:
+            algorithm: auto
+    # https://symfony.com/doc/current/security.html#where-do-users-come-from-user-providers
     providers:
         users_in_memory: { memory: null }
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+        ntevent_provider:
+            entity:
+                class: Nicotec\EventBundle\Entity\UserClub
+                property: email
+        all_users:
+            chain:
+                providers: [ 'users_in_memory', 'app_user_provider', 'ntevent_provider' ]
     firewalls:
         dev:
-            pattern: ^/(_(profiler|wdt)|css|images|js)/
+            pattern: "^/(_(profiler|wdt)|css|images|js)/"
             security: false
-        main:
-            lazy: true
-            provider: users_in_memory
 
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
+        login:
+            pattern: ^/api/auth
+            provider: all_users
+            stateless: true
+            user_checker: App\Security\UserChecker
+            json_login:
+                check_path: api_login_check
+                username_path: email
+                password_path: password
+                success_handler: lexik_jwt_authentication.handler.authentication_success
+                failure_handler: lexik_jwt_authentication.handler.authentication_failure
+            refresh_jwt:
+                check_path: gesdinet_jwt_refresh_token
+        api:
+            pattern: ^/api
+            provider: all_users
+            stateless: true
+            jwt: ~
 
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
-
-    # Easy way to control access for large sections of your site
-    # Note: Only the *first* access control that matches will be used
+    #https://symfony.com/blog/new-in-symfony-5-3-config-builder-classes
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/docs/*, roles: PUBLIC_ACCESS } # Allows accessing the Swagger UI
+        - { path: ^/api/auth*, roles: PUBLIC_ACCESS }
+        - { path: ^/api/test, roles: PUBLIC_ACCESS }
+
+        - { path: ^/api/ntcrm-public/*, roles: PUBLIC_ACCESS }
+        - { path: ^/api/ntcrm-admin/*, roles: PUBLIC_ACCESS }
+        - { path: ^/api/ntmb-public/*, roles: PUBLIC_ACCESS }
+        - { path: ^/api/ntem-public/*, roles: PUBLIC_ACCESS }
+        - { path: ^/api/ntevent-public, roles: PUBLIC_ACCESS }
+
+        - { path: ^/api/, roles: [ IS_AUTHENTICATED_FULLY, ROLE_ADMIN ] }
+        - { path: ^/api/ntevent/club, roles: [ IS_AUTHENTICATED_FULLY, ROLE_CLUB ] }
 
 when@test:
     security:

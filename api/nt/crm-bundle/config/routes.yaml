@@ -2,4 +2,4 @@ nt-crm-bundle:
     resource: "../src/Controller/"
     prefix: "/api"
     name_prefix: "api_ntcrm_"
-    type: "annotation"
+    type: "attribute"

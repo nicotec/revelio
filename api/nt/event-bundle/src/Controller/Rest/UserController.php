@@ -20,7 +20,7 @@ use App\Controller\Club\Traits\ClubControllerTrait;
 //use Nelmio\ApiDocBundle\Annotation\Security;
 //use Swagger\Annotations as SWG;
 //use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 //use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 

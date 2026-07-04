@@ -16,12 +16,11 @@
     ],
     "require": {
         "api-platform/core": "^4.0",
-        "ext-imap": "*",
         "html2text/html2text": "^4.3.1",
         "microsoft/microsoft-graph": "^1.67.0",
         "nicotec/crm-bundle": "@dev",
         "php-imap/php-imap": "^4.3",
-        "ramsey/uuid-doctrine": "^1.8",
+        "ramsey/uuid-doctrine": "^2.1",
         "symfony/mailer": "7.*",
         "symfony/translation": "7.*",
         "symfony/twig-bundle": "7.*"

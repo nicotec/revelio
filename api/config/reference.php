@@ -148,7 +148,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         cookie_name?: scalar|Param|null, // The name of the cookie to use when using stateless protection. // Default: "csrf-token"
  *     },
  *     form?: bool|array{ // Form configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         csrf_protection?: bool|array{
  *             enabled?: scalar|Param|null, // Default: null
  *             token_id?: scalar|Param|null, // Default: null
@@ -302,7 +302,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         },
  *     },
  *     translator?: bool|array{ // Translator configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         fallbacks?: list<scalar|Param|null>,
  *         logging?: bool|Param, // Default: false
  *         formatter?: scalar|Param|null, // Default: "translator.formatter.default"
@@ -426,7 +426,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         resources?: array<string, scalar|Param|null>,
  *     },
  *     messenger?: bool|array{ // Messenger configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         routing?: array<string, string|array{ // Default: []
  *             senders?: list<scalar|Param|null>,
  *         }>,
@@ -576,7 +576,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         }>,
  *     },
  *     mailer?: bool|array{ // Mailer configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Default: null
  *         dsn?: scalar|Param|null, // Default: null
  *         transports?: array<string, scalar|Param|null>,
@@ -617,7 +617,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         decryption_env_var?: scalar|Param|null, // Default: "base64:default::SYMFONY_DECRYPTION_SECRET"
  *     },
  *     notifier?: bool|array{ // Notifier configuration
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *         message_bus?: scalar|Param|null, // The message bus to use. Defaults to the default bus if the Messenger component is installed. // Default: null
  *         chatter_transports?: array<string, scalar|Param|null>,
  *         texter_transports?: array<string, scalar|Param|null>,
@@ -744,6 +744,9 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             property?: scalar|Param|null, // Default: null
  *             manager_name?: scalar|Param|null, // Default: null
  *         },
+ *         lexik_jwt?: array{
+ *             class?: scalar|Param|null, // Default: "Lexik\\Bundle\\JWTAuthenticationBundle\\Security\\User\\JWTUser"
+ *         },
  *     }>,
  *     firewalls?: array<string, array{ // Default: []
  *         pattern?: scalar|Param|null,
@@ -801,6 +804,10 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         remote_user?: array{
  *             provider?: scalar|Param|null,
  *             user?: scalar|Param|null, // Default: "REMOTE_USER"
+ *         },
+ *         jwt?: array{
+ *             provider?: scalar|Param|null, // Default: null
+ *             authenticator?: scalar|Param|null, // Default: "lexik_jwt_authentication.security.jwt_authenticator"
  *         },
  *         login_link?: array{
  *             check_route?: scalar|Param|null, // Route that will validate the login link - e.g. "app_login_link_verify".
@@ -979,11 +986,18 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             lifetime?: int|Param, // Default: 31536000
  *             path?: scalar|Param|null, // Default: "/"
  *             domain?: scalar|Param|null, // Default: null
- *             secure?: true|false|"auto"|Param, // Default: false
+ *             secure?: true|false|"auto"|Param, // Default: null
  *             httponly?: bool|Param, // Default: true
- *             samesite?: null|"lax"|"strict"|"none"|Param, // Default: null
+ *             samesite?: null|"lax"|"strict"|"none"|Param, // Default: "lax"
  *             always_remember_me?: bool|Param, // Default: false
  *             remember_me_parameter?: scalar|Param|null, // Default: "_remember_me"
+ *         },
+ *         refresh_jwt?: array{
+ *             check_path?: scalar|Param|null, // Default: "/login_check"
+ *             provider?: scalar|Param|null,
+ *             success_handler?: scalar|Param|null,
+ *             failure_handler?: scalar|Param|null,
+ *             invalidate_token_on_logout?: bool|Param, // When enabled, the refresh token will be invalided on logout. // Default: true
  *         },
  *     }>,
  *     access_control?: list<array{ // Default: []
@@ -1412,7 +1426,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         include_type?: bool|Param, // Always include @type in updates (including delete ones). // Default: false
  *     },
  *     messenger?: bool|array{
- *         enabled?: bool|Param, // Default: false
+ *         enabled?: bool|Param, // Default: true
  *     },
  *     elasticsearch?: bool|array{
  *         enabled?: bool|Param, // Default: false
@@ -1557,7 +1571,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *             cast_fn?: mixed,
  *             default?: mixed,
  *             filter_class?: mixed,
- *             ...<mixed>
+ *             ...<string, mixed>
  *         }>,
  *         strict_query_parameter_validation?: mixed,
  *         hide_hydra_operation?: mixed,
@@ -1577,7 +1591,7 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         name?: mixed,
  *         allow_create?: mixed,
  *         item_uri_template?: mixed,
- *         ...<mixed>
+ *         ...<string, mixed>
  *     },
  * }
  * @psalm-type NelmioCorsConfig = array{
@@ -1820,6 +1834,302 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     dump_destination?: scalar|Param|null, // A stream URL where dumps should be written to. // Default: null
  *     theme?: "dark"|"light"|Param, // Changes the color of the dump() output when rendered directly on the templating. "dark" (default) or "light". // Default: "dark"
  * }
+ * @psalm-type NicotecChatConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type NicotecDedupeConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     root_model?: scalar|Param|null, // Default: "Dedupe/Model"
+ *     calculation?: scalar|Param|null, // Default: "Nicotec\\DedupeBundle\\Calculation\\Method\\Indexed"
+ *     mappings?: array<string, mixed>,
+ *     twig_parent?: scalar|Param|null, // Default: "@NicotecDedupe/twig_parent.html.twig"
+ * }
+ * @psalm-type NicotecDriveConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     storage?: scalar|Param|null, // Default: "%kernel.project_dir%/public/ntdrive"
+ *     relative_url?: scalar|Param|null, // Default: "/ntdrive"
+ * }
+ * @psalm-type NicotecCrmConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     storage?: scalar|Param|null, // Default: "%kernel.project_dir%/public/ntcrm"
+ *     relative_url?: scalar|Param|null, // Default: "/ntcrm"
+ *     email_admin?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type NicotecEmailingConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     storage?: scalar|Param|null, // Default: "%kernel.project_dir%/public/ntemailing"
+ *     relative_url?: scalar|Param|null, // Default: "/ntemailing"
+ *     domain_full?: scalar|Param|null, // Default: null
+ *     date_format_classify?: scalar|Param|null, // Default: "Ym"
+ *     lookup_apikey?: scalar|Param|null, // Default: null
+ *     email_dev_send?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type NicotecEventConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     storage?: scalar|Param|null, // Default: "%kernel.project_dir%/public/ntevent"
+ *     relative_url?: scalar|Param|null, // Default: "/ntevent"
+ *     domain_full?: scalar|Param|null, // Default: null
+ *     email_dev_send?: scalar|Param|null, // Default: null
+ *     listener_send?: scalar|Param|null, // Default: null
+ *     listener_mailbox?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type NicotecGeoConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     rapport?: array{
+ *         is_send?: bool|Param, // Default: false
+ *         subject?: scalar|Param|null, // Default: "Rapport"
+ *         from?: scalar|Param|null, // Default: false
+ *         to?: scalar|Param|null, // Default: false
+ *     },
+ *     model_locations?: array<string, array{ // Default: []
+ *         class?: scalar|Param|null,
+ *         attributes?: array{
+ *             address?: array{
+ *                 name?: scalar|Param|null,
+ *             },
+ *             zipCode?: array{
+ *                 name?: scalar|Param|null,
+ *             },
+ *             locality?: array{
+ *                 name?: scalar|Param|null,
+ *             },
+ *             countryCode?: array{
+ *                 name?: scalar|Param|null,
+ *                 type?: scalar|Param|null,
+ *                 options?: array{
+ *                     class?: scalar|Param|null,
+ *                     name?: scalar|Param|null,
+ *                 },
+ *             },
+ *             updated?: array{
+ *                 name?: scalar|Param|null,
+ *             },
+ *         },
+ *     }>,
+ * }
+ * @psalm-type NicotecMailboxConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ *     storage?: scalar|Param|null, // Default: "%kernel.project_dir%/public/ntmailbox"
+ *     relative_url?: scalar|Param|null, // Default: "/ntmailbox"
+ * }
+ * @psalm-type NicotecShareholderConfig = array{
+ *     db_driver?: "orm"|"mongo_db"|Param, // Default: "orm"
+ *     manager?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type BabdevPagerfantaConfig = array{
+ *     default_view?: scalar|Param|null, // Default: "default"
+ *     default_twig_template?: scalar|Param|null, // Default: "@BabDevPagerfanta/default.html.twig"
+ *     exceptions_strategy?: array{
+ *         out_of_range_page?: "to_http_not_found"|"custom"|Param, // Default: "to_http_not_found"
+ *         not_valid_current_page?: "to_http_not_found"|"custom"|Param, // Default: "to_http_not_found"
+ *     },
+ * }
+ * @psalm-type StofDoctrineExtensionsConfig = array{
+ *     orm?: array<string, array{ // Default: []
+ *         translatable?: scalar|Param|null, // Default: false
+ *         timestampable?: scalar|Param|null, // Default: false
+ *         blameable?: scalar|Param|null, // Default: false
+ *         sluggable?: scalar|Param|null, // Default: false
+ *         tree?: scalar|Param|null, // Default: false
+ *         loggable?: scalar|Param|null, // Default: false
+ *         ip_traceable?: scalar|Param|null, // Default: false
+ *         sortable?: scalar|Param|null, // Default: false
+ *         softdeleteable?: scalar|Param|null, // Default: false
+ *         uploadable?: scalar|Param|null, // Default: false
+ *         reference_integrity?: scalar|Param|null, // Default: false
+ *     }>,
+ *     mongodb?: array<string, array{ // Default: []
+ *         translatable?: scalar|Param|null, // Default: false
+ *         timestampable?: scalar|Param|null, // Default: false
+ *         blameable?: scalar|Param|null, // Default: false
+ *         sluggable?: scalar|Param|null, // Default: false
+ *         tree?: scalar|Param|null, // Default: false
+ *         loggable?: scalar|Param|null, // Default: false
+ *         ip_traceable?: scalar|Param|null, // Default: false
+ *         sortable?: scalar|Param|null, // Default: false
+ *         softdeleteable?: scalar|Param|null, // Default: false
+ *         uploadable?: scalar|Param|null, // Default: false
+ *         reference_integrity?: scalar|Param|null, // Default: false
+ *     }>,
+ *     class?: array{
+ *         translatable?: scalar|Param|null, // Default: "Gedmo\\Translatable\\TranslatableListener"
+ *         timestampable?: scalar|Param|null, // Default: "Gedmo\\Timestampable\\TimestampableListener"
+ *         blameable?: scalar|Param|null, // Default: "Gedmo\\Blameable\\BlameableListener"
+ *         sluggable?: scalar|Param|null, // Default: "Gedmo\\Sluggable\\SluggableListener"
+ *         tree?: scalar|Param|null, // Default: "Gedmo\\Tree\\TreeListener"
+ *         loggable?: scalar|Param|null, // Default: "Gedmo\\Loggable\\LoggableListener"
+ *         sortable?: scalar|Param|null, // Default: "Gedmo\\Sortable\\SortableListener"
+ *         softdeleteable?: scalar|Param|null, // Default: "Gedmo\\SoftDeleteable\\SoftDeleteableListener"
+ *         uploadable?: scalar|Param|null, // Default: "Gedmo\\Uploadable\\UploadableListener"
+ *         reference_integrity?: scalar|Param|null, // Default: "Gedmo\\ReferenceIntegrity\\ReferenceIntegrityListener"
+ *     },
+ *     softdeleteable?: array{
+ *         handle_post_flush_event?: bool|Param, // Default: false
+ *     },
+ *     uploadable?: array{
+ *         default_file_path?: scalar|Param|null, // Default: null
+ *         mime_type_guesser_class?: scalar|Param|null, // Default: "Stof\\DoctrineExtensionsBundle\\Uploadable\\MimeTypeGuesserAdapter"
+ *         default_file_info_class?: scalar|Param|null, // Default: "Stof\\DoctrineExtensionsBundle\\Uploadable\\UploadedFileInfo"
+ *         validate_writable_directory?: bool|Param, // Default: true
+ *     },
+ *     default_locale?: scalar|Param|null, // Default: "en"
+ *     translation_fallback?: bool|Param, // Default: false
+ *     persist_default_translation?: bool|Param, // Default: false
+ *     skip_translation_on_load?: bool|Param, // Default: false
+ *     metadata_cache_pool?: scalar|Param|null, // Default: null
+ * }
+ * @psalm-type BazingaGeocoderConfig = array{
+ *     providers?: array<string, array{ // Default: []
+ *         factory?: scalar|Param|null,
+ *         options?: mixed, // Default: []
+ *         cache?: scalar|Param|null, // Default: null
+ *         cache_lifetime?: scalar|Param|null, // Default: null
+ *         cache_precision?: scalar|Param|null, // Precision of the coordinates to cache. // Default: null
+ *         limit?: scalar|Param|null, // Default: null
+ *         locale?: scalar|Param|null, // Default: null
+ *         logger?: scalar|Param|null, // Default: null
+ *         aliases?: list<scalar|Param|null>,
+ *         plugins?: list<array{ // Default: []
+ *             reference?: bool|array{ // Reference to a plugin service
+ *                 enabled?: bool|Param, // Default: false
+ *                 id?: scalar|Param|null, // Service id of a plugin
+ *             },
+ *         }>,
+ *     }>,
+ *     profiling?: bool|array{ // Extend the debug profiler with information about requests.
+ *         enabled?: bool|Param, // Turn the toolbar on or off. Defaults to kernel debug mode. // Default: true
+ *     },
+ *     fake_ip?: bool|string|array{
+ *         enabled?: bool|Param, // Default: false
+ *         local_ip?: scalar|Param|null, // Default: "127.0.0.1"
+ *         ip?: scalar|Param|null, // Default: null
+ *         use_faker?: bool|Param, // Default: false
+ *     },
+ *     orm?: bool|array{
+ *         enabled?: bool|Param, // Turn the Doctrine ORM listener on or off. // Default: false
+ *     },
+ * }
+ * @psalm-type LexikJwtAuthenticationConfig = array{
+ *     public_key?: scalar|Param|null, // The key used to sign tokens (useless for HMAC). If not set, the key will be automatically computed from the secret key. // Default: null
+ *     additional_public_keys?: list<scalar|Param|null>,
+ *     secret_key?: scalar|Param|null, // The key used to sign tokens. It can be a raw secret (for HMAC), a raw RSA/ECDSA key or the path to a file itself being plaintext or PEM. // Default: null
+ *     pass_phrase?: scalar|Param|null, // The key passphrase (useless for HMAC) // Default: ""
+ *     token_ttl?: scalar|Param|null, // Default: 3600
+ *     allow_no_expiration?: bool|Param, // Allow tokens without "exp" claim (i.e. indefinitely valid, no lifetime) to be considered valid. Caution: usage of this should be rare. // Default: false
+ *     clock_skew?: scalar|Param|null, // Default: 0
+ *     encoder?: array{
+ *         service?: scalar|Param|null, // Default: "lexik_jwt_authentication.encoder.lcobucci"
+ *         signature_algorithm?: scalar|Param|null, // Default: "RS256"
+ *     },
+ *     user_id_claim?: scalar|Param|null, // Default: "username"
+ *     token_extractors?: array{
+ *         authorization_header?: bool|array{
+ *             enabled?: bool|Param, // Default: true
+ *             prefix?: scalar|Param|null, // Default: "Bearer"
+ *             name?: scalar|Param|null, // Default: "Authorization"
+ *         },
+ *         cookie?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             name?: scalar|Param|null, // Default: "BEARER"
+ *         },
+ *         query_parameter?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             name?: scalar|Param|null, // Default: "bearer"
+ *         },
+ *         split_cookie?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             cookies?: list<scalar|Param|null>,
+ *         },
+ *     },
+ *     remove_token_from_body_when_cookies_used?: scalar|Param|null, // Default: true
+ *     set_cookies?: array<string, array{ // Default: []
+ *         lifetime?: scalar|Param|null, // The cookie lifetime. If null, the "token_ttl" option value will be used // Default: null
+ *         samesite?: "none"|"lax"|"strict"|Param, // Default: "lax"
+ *         path?: scalar|Param|null, // Default: "/"
+ *         domain?: scalar|Param|null, // Default: null
+ *         secure?: scalar|Param|null, // Default: true
+ *         httpOnly?: scalar|Param|null, // Default: true
+ *         partitioned?: scalar|Param|null, // Default: false
+ *         split?: list<scalar|Param|null>,
+ *     }>,
+ *     api_platform?: bool|array{ // API Platform compatibility: add check_path in OpenAPI documentation.
+ *         enabled?: bool|Param, // Default: false
+ *         check_path?: scalar|Param|null, // The login check path to add in OpenAPI. // Default: null
+ *         username_path?: scalar|Param|null, // The path to the username in the JSON body. // Default: null
+ *         password_path?: scalar|Param|null, // The path to the password in the JSON body. // Default: null
+ *     },
+ *     access_token_issuance?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *         signature?: array{
+ *             algorithm?: scalar|Param|null, // The algorithm use to sign the access tokens.
+ *             key?: scalar|Param|null, // The signature key. It shall be JWK encoded.
+ *         },
+ *         encryption?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             key_encryption_algorithm?: scalar|Param|null, // The key encryption algorithm is used to encrypt the token.
+ *             content_encryption_algorithm?: scalar|Param|null, // The key encryption algorithm is used to encrypt the token.
+ *             key?: scalar|Param|null, // The encryption key. It shall be JWK encoded.
+ *         },
+ *     },
+ *     access_token_verification?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *         signature?: array{
+ *             header_checkers?: list<scalar|Param|null>,
+ *             claim_checkers?: list<scalar|Param|null>,
+ *             mandatory_claims?: list<scalar|Param|null>,
+ *             allowed_algorithms?: list<scalar|Param|null>,
+ *             keyset?: scalar|Param|null, // The signature keyset. It shall be JWKSet encoded.
+ *         },
+ *         encryption?: bool|array{
+ *             enabled?: bool|Param, // Default: false
+ *             continue_on_decryption_failure?: bool|Param, // If enable, non-encrypted tokens or tokens that failed during decryption or verification processes are accepted. // Default: false
+ *             header_checkers?: list<scalar|Param|null>,
+ *             allowed_key_encryption_algorithms?: list<scalar|Param|null>,
+ *             allowed_content_encryption_algorithms?: list<scalar|Param|null>,
+ *             keyset?: scalar|Param|null, // The encryption keyset. It shall be JWKSet encoded.
+ *         },
+ *     },
+ *     blocklist_token?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *         cache?: scalar|Param|null, // Storage to track blocked tokens // Default: "cache.app"
+ *     },
+ * }
+ * @psalm-type GesdinetJwtRefreshTokenConfig = array{
+ *     ttl?: int|Param, // The default TTL for all authenticators. // Default: 2592000
+ *     ttl_update?: bool|Param, // The default update TTL flag for all authenticators. // Default: false
+ *     manager_type?: scalar|Param|null, // Set the type of object manager to use (default: orm) // Default: "orm"
+ *     refresh_token_class?: scalar|Param|null, // Set the refresh token class to use
+ *     object_manager?: scalar|Param|null, // Set the object manager to use (default: doctrine.orm.entity_manager) // Default: null
+ *     single_use?: scalar|Param|null, // When true, generate a new refresh token on consumption (deleting the old one) // Default: false
+ *     token_parameter_name?: scalar|Param|null, // The default request parameter name containing the refresh token for all authenticators. // Default: "refresh_token"
+ *     cookie?: bool|array{
+ *         enabled?: bool|Param, // Default: false
+ *         same_site?: "none"|"lax"|"strict"|Param, // Default: "lax"
+ *         path?: scalar|Param|null, // Default: "/"
+ *         domain?: scalar|Param|null, // Default: null
+ *         http_only?: scalar|Param|null, // Default: true
+ *         secure?: scalar|Param|null, // Default: true
+ *         partitioned?: scalar|Param|null, // Default: false
+ *         remove_token_from_body?: scalar|Param|null, // Default: true
+ *     },
+ *     return_expiration?: scalar|Param|null, // When true, the response will include the token expiration timestamp // Default: false
+ *     return_expiration_parameter_name?: scalar|Param|null, // The default response parameter name containing the refresh token expiration timestamp // Default: "refresh_token_expiration"
+ *     default_invalid_batch_size?: int|Param, // The default batch size when clearing invalid tokens // Default: 1000
+ * }
+ * @psalm-type SymfonycastsResetPasswordConfig = array{
+ *     request_password_repository?: scalar|Param|null, // A class that implements ResetPasswordRequestRepositoryInterface - usually your ResetPasswordRequestRepository.
+ *     lifetime?: int|Param, // The length of time in seconds that a password reset request is valid for after it is created. // Default: 3600
+ *     throttle_limit?: int|Param, // Another password reset cannot be made faster than this throttle time in seconds. // Default: 3600
+ *     enable_garbage_collection?: bool|Param, // Enable/Disable automatic garbage collection. // Default: true
+ * }
  * @psalm-type ConfigType = array{
  *     imports?: ImportsConfig,
  *     parameters?: ParametersConfig,
@@ -1833,6 +2143,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *     nelmio_cors?: NelmioCorsConfig,
  *     doctrine_migrations?: DoctrineMigrationsConfig,
  *     monolog?: MonologConfig,
+ *     nicotec_chat?: NicotecChatConfig,
+ *     nicotec_dedupe?: NicotecDedupeConfig,
+ *     nicotec_drive?: NicotecDriveConfig,
+ *     nicotec_crm?: NicotecCrmConfig,
+ *     nicotec_emailing?: NicotecEmailingConfig,
+ *     nicotec_event?: NicotecEventConfig,
+ *     nicotec_geo?: NicotecGeoConfig,
+ *     nicotec_mailbox?: NicotecMailboxConfig,
+ *     nicotec_shareholder?: NicotecShareholderConfig,
+ *     babdev_pagerfanta?: BabdevPagerfantaConfig,
+ *     stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *     bazinga_geocoder?: BazingaGeocoderConfig,
+ *     lexik_jwt_authentication?: LexikJwtAuthenticationConfig,
+ *     gesdinet_jwt_refresh_token?: GesdinetJwtRefreshTokenConfig,
+ *     symfonycasts_reset_password?: SymfonycastsResetPasswordConfig,
  *     "when@dev"?: array{
  *         imports?: ImportsConfig,
  *         parameters?: ParametersConfig,
@@ -1849,6 +2174,50 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         monolog?: MonologConfig,
  *         debug?: DebugConfig,
+ *         nicotec_chat?: NicotecChatConfig,
+ *         nicotec_dedupe?: NicotecDedupeConfig,
+ *         nicotec_drive?: NicotecDriveConfig,
+ *         nicotec_crm?: NicotecCrmConfig,
+ *         nicotec_emailing?: NicotecEmailingConfig,
+ *         nicotec_event?: NicotecEventConfig,
+ *         nicotec_geo?: NicotecGeoConfig,
+ *         nicotec_mailbox?: NicotecMailboxConfig,
+ *         nicotec_shareholder?: NicotecShareholderConfig,
+ *         babdev_pagerfanta?: BabdevPagerfantaConfig,
+ *         stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *         bazinga_geocoder?: BazingaGeocoderConfig,
+ *         lexik_jwt_authentication?: LexikJwtAuthenticationConfig,
+ *         gesdinet_jwt_refresh_token?: GesdinetJwtRefreshTokenConfig,
+ *         symfonycasts_reset_password?: SymfonycastsResetPasswordConfig,
+ *     },
+ *     "when@local"?: array{
+ *         imports?: ImportsConfig,
+ *         parameters?: ParametersConfig,
+ *         services?: ServicesConfig,
+ *         framework?: FrameworkConfig,
+ *         security?: SecurityConfig,
+ *         mercure?: MercureConfig,
+ *         twig?: TwigConfig,
+ *         doctrine?: DoctrineConfig,
+ *         api_platform?: ApiPlatformConfig,
+ *         nelmio_cors?: NelmioCorsConfig,
+ *         doctrine_migrations?: DoctrineMigrationsConfig,
+ *         monolog?: MonologConfig,
+ *         nicotec_chat?: NicotecChatConfig,
+ *         nicotec_dedupe?: NicotecDedupeConfig,
+ *         nicotec_drive?: NicotecDriveConfig,
+ *         nicotec_crm?: NicotecCrmConfig,
+ *         nicotec_emailing?: NicotecEmailingConfig,
+ *         nicotec_event?: NicotecEventConfig,
+ *         nicotec_geo?: NicotecGeoConfig,
+ *         nicotec_mailbox?: NicotecMailboxConfig,
+ *         nicotec_shareholder?: NicotecShareholderConfig,
+ *         babdev_pagerfanta?: BabdevPagerfantaConfig,
+ *         stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *         bazinga_geocoder?: BazingaGeocoderConfig,
+ *         lexik_jwt_authentication?: LexikJwtAuthenticationConfig,
+ *         gesdinet_jwt_refresh_token?: GesdinetJwtRefreshTokenConfig,
+ *         symfonycasts_reset_password?: SymfonycastsResetPasswordConfig,
  *     },
  *     "when@prod"?: array{
  *         imports?: ImportsConfig,
@@ -1863,6 +2232,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         nelmio_cors?: NelmioCorsConfig,
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         monolog?: MonologConfig,
+ *         nicotec_chat?: NicotecChatConfig,
+ *         nicotec_dedupe?: NicotecDedupeConfig,
+ *         nicotec_drive?: NicotecDriveConfig,
+ *         nicotec_crm?: NicotecCrmConfig,
+ *         nicotec_emailing?: NicotecEmailingConfig,
+ *         nicotec_event?: NicotecEventConfig,
+ *         nicotec_geo?: NicotecGeoConfig,
+ *         nicotec_mailbox?: NicotecMailboxConfig,
+ *         nicotec_shareholder?: NicotecShareholderConfig,
+ *         babdev_pagerfanta?: BabdevPagerfantaConfig,
+ *         stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *         bazinga_geocoder?: BazingaGeocoderConfig,
+ *         lexik_jwt_authentication?: LexikJwtAuthenticationConfig,
+ *         gesdinet_jwt_refresh_token?: GesdinetJwtRefreshTokenConfig,
+ *         symfonycasts_reset_password?: SymfonycastsResetPasswordConfig,
  *     },
  *     "when@test"?: array{
  *         imports?: ImportsConfig,
@@ -1879,6 +2263,21 @@ use Symfony\Component\Config\Loader\ParamConfigurator as Param;
  *         doctrine_migrations?: DoctrineMigrationsConfig,
  *         monolog?: MonologConfig,
  *         debug?: DebugConfig,
+ *         nicotec_chat?: NicotecChatConfig,
+ *         nicotec_dedupe?: NicotecDedupeConfig,
+ *         nicotec_drive?: NicotecDriveConfig,
+ *         nicotec_crm?: NicotecCrmConfig,
+ *         nicotec_emailing?: NicotecEmailingConfig,
+ *         nicotec_event?: NicotecEventConfig,
+ *         nicotec_geo?: NicotecGeoConfig,
+ *         nicotec_mailbox?: NicotecMailboxConfig,
+ *         nicotec_shareholder?: NicotecShareholderConfig,
+ *         babdev_pagerfanta?: BabdevPagerfantaConfig,
+ *         stof_doctrine_extensions?: StofDoctrineExtensionsConfig,
+ *         bazinga_geocoder?: BazingaGeocoderConfig,
+ *         lexik_jwt_authentication?: LexikJwtAuthenticationConfig,
+ *         gesdinet_jwt_refresh_token?: GesdinetJwtRefreshTokenConfig,
+ *         symfonycasts_reset_password?: SymfonycastsResetPasswordConfig,
  *     },
  *     ...<string, ExtensionType|array{ // extra keys must follow the when@%env% pattern or match an extension alias
  *         imports?: ImportsConfig,
@@ -1963,6 +2362,7 @@ namespace Symfony\Component\Routing\Loader\Configurator;
  * }
  * @psalm-type RoutesConfig = array{
  *     "when@dev"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
+ *     "when@local"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@prod"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     "when@test"?: array<string, RouteConfig|ImportConfig|AliasConfig>,
  *     ...<string, RouteConfig|ImportConfig|AliasConfig>

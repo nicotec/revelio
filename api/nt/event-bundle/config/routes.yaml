@@ -2,10 +2,10 @@ nt-event-bundle:
     resource: '../src/Controller'
     prefix: '/api'
     name_prefix: 'api_ntevent_'
-    type: 'annotation'
+    type: 'attribute'
     
 nt-event-api:
     resource: '../src/Controller/Api'
     prefix: '/api/ntevent/club'
     name_prefix: 'ntevent.club.'
-    type: 'annotation'
+    type: 'attribute'

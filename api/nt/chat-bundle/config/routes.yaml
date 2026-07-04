@@ -2,4 +2,4 @@ nt-chat-bundle:
     resource: "../src/Controller/"
     prefix: "/ntch"
     name_prefix: "ntch."
-    type: "annotation"
+    type: "attribute"

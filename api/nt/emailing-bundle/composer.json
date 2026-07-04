@@ -16,7 +16,7 @@
     ],
     "require": {
         "api-platform/core": "^4.0",
-        "cron/cron-bundle": "^3.0",
+        "cron/cron-bundle": "^3.1.1",
         "doctrine/doctrine-fixtures-bundle": "^3",
         "ext-dom": "*",
         "html2text/html2text": "^4.3",

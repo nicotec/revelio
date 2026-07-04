@@ -7,7 +7,7 @@ use Nicotec\EmailingBundle\Entity\ModelNewsletter;
 use Nicotec\EmailingBundle\Services\EmailMarketingSelect;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntem-domains', name: 'domains_')]
 class DomainController extends AbstractController

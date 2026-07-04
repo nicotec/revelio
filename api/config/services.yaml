@@ -1,15 +1,64 @@
-# This file is the entry point to configure your own services.
-# Files in the packages/ subdirectory configure your dependencies.
-
-# Put parameters here that don't need to change on each machine where the app is deployed
-# https://symfony.com/doc/current/best_practices.html#use-parameters-for-application-configuration
 parameters:
+    ###> parameters/default ###
+    cn: "api"
+    default_locale: '%env(DEFAULT_LOCAL)%'
+    domain: '%env(DOMAIN)%'
+    #    cn: '%env(CLIENT_DEFAULT)%'
+    database_user: 'api-platform'
+    database_name: 'api'
+    database_password: 'uW8GWTYze7CqtZQ8gxnh'
+    #    database_user: "%cn%"
+    #    database_name: "api_%cn%"
+    database_host: '%env(BDD_HOST)%'
+    bdd_server_version: '%env(BDD_SERVER_VERSION)%'
+    ###< parameters/default ###
+
+    #api prefix
+    prefix_api: '/api'
+    route_prefix_api: 'api_'
+    
+    #storage
+    relative_url: "/clients/%cn%/drive"
+    storage: "%kernel.project_dir%/public%relative_url%"
+    
+    #db
+    database_url: "mysql://%database_user%:%database_password%@%database_host%/%database_name%%bdd_server_version%"
+    database_ip_old: '178.32.180.245' #92.222.150.52
+
+    #redis
+    redis_url: "%env(REDIS_URL)%/%cn%"
+    
+    #elastic
+    env(ELASTICSEARCH_HOST): 'http://localhost:9200'
+    
+    #parameters
+    email_admin: 'nicolas.longuet@gmail.com'
+    email_dev_send: 'nicolas.longuet@gmail.com'
+    tinymce_apikey: 'cblvyugstjrlmu11wwyqoetgnbbyio9naiy8y368hw1u1blt'
 
 services:
     # default configuration for services in *this* file
     _defaults:
         autowire: true      # Automatically injects dependencies in your services.
         autoconfigure: true # Automatically registers your services as commands, event subscribers, etc.
+        bind:
+            #            $cn: '%cn%'
+            $prefixApi: '%prefix_api%'
+            #            $domain: '%domain%'
+            #            $domainFull: '%cn%-api.%domain%'
+            $bddBackupDir: '%bdd.backup.dir%'
+            $bddBackupUser: '%bdd.backup.user%'
+            $bddBackupPassword: '%bdd.backup.password%'
+            $bddRootPassword: '%env(BDD_ROOT_PASSWORD)%'
+            $bddHost: '%database_host%'
+            #            $databaseUrl: '%database_url%'
+            #            $emailAdmin: '%email_admin%'
+            
+            #Old
+            #            $databaseIpOld: '%database_ip_old%'
+
+            #Bundles External
+    #            $ntMailboxStorage: '%kernel.project_dir%/public/clients/%cn%/drive' #todo @deprecated migration only
 
     # makes classes in src/ available to be used as services
     # this creates a service per class whose id is the fully-qualified class name

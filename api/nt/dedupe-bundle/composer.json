@@ -14,7 +14,7 @@
         "symfony/form": "7.*",
         "symfony/translation": "7.*",
         "twig/intl-extra": "^v3.3.5",
-        "babdev/pagerfanta-bundle": "^4.0"
+        "babdev/pagerfanta-bundle": "^4.6.0"
     },
     "require-dev": {
         "symfony/phpunit-bridge": "7.*"

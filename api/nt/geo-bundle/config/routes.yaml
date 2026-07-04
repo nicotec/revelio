@@ -2,4 +2,4 @@ nt-geo-bundle:
     resource: "../src/Controller/"
     prefix: "/ntgeo"
     name_prefix: "ntgeo."
-    type: "annotation"
+    type: "attribute"

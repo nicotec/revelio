@@ -4,6 +4,7 @@ namespace Nicotec\DedupeBundle\Manager;
 
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\ObjectManagerDecorator;
+use Doctrine\Persistence\ObjectRepository;
 use Nicotec\DedupeBundle\Adapter\DedupeAdapterInterface;
 use Nicotec\DedupeBundle\Adapter\DedupeOdmAdapter;
 use Nicotec\DedupeBundle\Adapter\DedupeOrmAdapter;
@@ -48,19 +49,19 @@ class DedupeManager extends ObjectManagerDecorator
         return new $class;
     }
 
-    public function getRepository($className)
+    public function getRepository($className): ObjectRepository
     {
         return parent::getRepository($this->getModelName($className));
     }
 
-    public function find($className, $id)
+    public function find($className, $id): ?object
     {
         return parent::find($this->getModelName($className), $id);
     }
 
-    public function clear($objectName = null): void
+    public function clear(): void
     {
-        parent::clear($this->getModelName($objectName));
+        parent::clear();
     }
 
     public function deleteLifecycleCallbacks(string $className): void

@@ -1,0 +1,1 @@
+rsync -avz -e ssh nicolas@92.222.150.51:/home/nicolas/d-fdm3/var/www/html/fdm3/public/uploads/saintgobain /srv/api/rsync/

@@ -34,6 +34,8 @@ services:
 
     Nicotec\EmailingBundle\Serializer\EmailingNormalizer:
         decorates: 'api_platform.jsonld.normalizer.item'
+        arguments:
+            $decorated: '@Nicotec\EmailingBundle\Serializer\EmailingNormalizer.inner'
     
     #    Nicotec\EmailingBundle\Serializer\EmailingNormalizer:
     #        decorates: api_platform.hydra.normalizer.collection_filters
