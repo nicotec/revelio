@@ -5,7 +5,7 @@ namespace Nicotec\MailboxBundle\Controller;
 use Nicotec\MailboxBundle\Repository\UserRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntmb-users/mb', name: 'users_')]
 class UserController extends AbstractController

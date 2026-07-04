@@ -9,7 +9,7 @@ use Nicotec\CrmBundle\Services\User\UserSecurityHandler;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntcrm-public/test', name: 'public_test_')]
 class TestController extends AbstractController

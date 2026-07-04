@@ -5,7 +5,7 @@ namespace Nicotec\CrmBundle\Controller;
 use Nicotec\CrmBundle\Core\SearchAdvance\SchemaDoctrine;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntcrm-schema', name: 'schema_')]
 class SchemaController extends AbstractController

@@ -6,7 +6,7 @@ use Nicotec\CrmBundle\Repository\FormConfRepository;
 use Nicotec\CrmBundle\Repository\SearchMemoryRepository;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntcrm-admin/form', name: 'admin_form_')]
 class FormController extends AbstractController

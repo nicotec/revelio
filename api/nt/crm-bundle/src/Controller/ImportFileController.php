@@ -10,7 +10,7 @@ namespace Nicotec\CrmBundle\Controller;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 //use Symfony\Component\Intl\Countries;
 //use Symfony\Component\Intl\Languages;
-//use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 //use SplFileInfo;
 //use Symfony\Component\Finder\Finder;
 //use Symfony\Component\HttpFoundation\File\File;
