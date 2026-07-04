@@ -8,7 +8,7 @@ use Nicotec\EventBundle\Repository\UserClubRepository;
 use Nicotec\EventBundle\Services\EmailSend;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntevent-user-club', name: 'user_club_')]
 class UserClubController extends AbstractController
