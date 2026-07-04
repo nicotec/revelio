@@ -148,9 +148,9 @@ abstract class MigrationMailboxCommand extends Command
                 if ($elOld->getImapServer() === MicrosoftGraphApiProtocol::name()) {
                     $elNew
                         ->setConnectType(MicrosoftGraphApiProtocol::name())
-                        ->setClientId('e1f4d817-c935-4c15-9598-0761e1b2fffe')
-                        ->setClientSecret('wZ77Q~4eHiyycg3A.eaRNHuYSSneGdPk4Nbju')
-                        ->setTenantId('34084e1d-440a-419d-a01f-11ac33abc3d5');
+                        ->setClientId('xxxx') //@todo: e1f4d817-c935-4c15-9598-0761e1b2fffe
+                        ->setClientSecret('xxxx') //@todo: wZ77Q~4eHiyycg3A.eaRNHuYSSneGdPk4Nbju
+                        ->setTenantId('xxxx'); //@todo: 34084e1d-440a-419d-a01f-11ac33abc3d5
                 } else {
                     $elNew->setConnectType(ImapProtocol::name());
                     $elNew->setConnectSetup([

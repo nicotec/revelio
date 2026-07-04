@@ -7,7 +7,7 @@ use Nicotec\MailboxBundle\Repository\EmailRepository;
 use Nicotec\MailboxBundle\Workbook\SendWorkbook;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\JsonResponse;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntmb-emails', name: 'emails_')]
 class EmailController extends AbstractController
