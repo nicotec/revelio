@@ -6,7 +6,7 @@ use DateTime;
 use Doctrine\ORM\EntityManagerInterface;
 use Nicotec\MailboxBundle\Entity\Email;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
-use Symfony\Component\Routing\Annotation\Route;
+use Symfony\Component\Routing\Attribute\Route;
 
 #[Route('/ntmb-inbox', name: 'inbox_')]
 class InboxController extends AbstractController
